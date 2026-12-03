@@ -32,6 +32,7 @@ const G = GLOBE_SIZE;
 
   <!-- Globe centred on the Indian Ocean: routes from Africa and the Middle East converge on India -->
   <svg
+    data-hero-globe
     class="pointer-events-none absolute -right-56 -bottom-64 -z-10 aspect-square w-[34rem] opacity-60 md:-right-64 md:-bottom-80 md:w-[46rem] lg:top-[calc(50%+2.5rem)] lg:-right-12 lg:bottom-auto lg:w-[min(42rem,44vw)] xl:right-[max(1rem,calc((100vw-80rem)/2))] lg:-translate-y-1/2 lg:opacity-100"
     viewBox={`0 0 ${G} ${G}`}
     aria-hidden="true"
@@ -46,20 +47,20 @@ const G = GLOBE_SIZE;
     <path d={globe.sphere} class="fill-primary-deep" fill-opacity="0.4" />
     <g class="text-primary">
       <path d={globe.sphere} fill="url(#globe-shade)" />
-      <path d={globe.graticule} fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="0.8" />
-      <path d={globe.land} fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-opacity="0.7" stroke-width="1" stroke-linejoin="round" />
+      <path data-globe="graticule" d={globe.graticule} fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="0.8" />
+      <path data-globe="land" d={globe.land} fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-opacity="0.7" stroke-width="1" stroke-linejoin="round" />
       <path d={globe.sphere} fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.25" />
     </g>
     <g class="hidden text-secondary lg:inline">
       {globe.routes.map((d) => (
-        <path d={d} fill="none" stroke="currentColor" stroke-width="1.75" stroke-dasharray="2 7" stroke-linecap="round" stroke-opacity="0.85" />
+        <path data-globe="route" d={d} class="route" fill="none" stroke="currentColor" stroke-width="1.75" stroke-dasharray="2 7" stroke-linecap="round" stroke-opacity="0.85" />
       ))}
       {globe.origins.map((o) => (
-        <circle cx={o.x} cy={o.y} r="3.5" fill="currentColor" fill-opacity="0.8" />
+        <circle data-globe="origin" cx={o.x} cy={o.y} r="3.5" fill="currentColor" fill-opacity="0.8" />
       ))}
-      <circle cx={globe.destination.x} cy={globe.destination.y} r="26" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.25" />
-      <circle cx={globe.destination.x} cy={globe.destination.y} r="14" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.25" />
-      <circle cx={globe.destination.x} cy={globe.destination.y} r="6" fill="currentColor" />
+      <circle data-globe="destination" cx={globe.destination.x} cy={globe.destination.y} r="26" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.25" />
+      <circle data-globe="destination" cx={globe.destination.x} cy={globe.destination.y} r="14" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.25" />
+      <circle data-globe="destination" cx={globe.destination.x} cy={globe.destination.y} r="6" fill="currentColor" />
     </g>
   </svg>
 
@@ -105,6 +106,60 @@ const G = GLOBE_SIZE;
     </div>
   </div>
 </section>
+
+<script>
+  // Gentle sway: on wide screens, once the page is idle, load the globe geometry and rock the
+  // longitude a few degrees either side of the built view. Skipped for reduced motion and on
+  // smaller screens, paused while the hero is off screen.
+  const svg = document.querySelector<SVGSVGElement>('[data-hero-globe]');
+  const wide = window.matchMedia('(min-width: 1024px)');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (svg && wide.matches && !calm.matches) {
+    const start = () => import('../lib/heroGlobe').then(({ drawGlobe, BASE_LONGITUDE }) => {
+      const q = (name: string) => [...svg.querySelectorAll<SVGElement>(`[data-globe="${name}"]`)];
+      const graticule = q('graticule')[0];
+      const land = q('land')[0];
+      const routes = q('route');
+      const origins = q('origin');
+      const destination = q('destination');
+
+      const AMPLITUDE = 7; // degrees either side
+      const PERIOD = 36000; // ms for one full back-and-forth
+      const FRAME = 1000 / 30; // the motion is slow; 30fps is plenty
+      let visible = true;
+      let elapsed = 0;
+      let last = performance.now();
+
+      new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(svg);
+
+      const tick = (now: number) => {
+        requestAnimationFrame(tick);
+        if (now - last < FRAME) return;
+        const dt = Math.min(now - last, 100); // no jump after the tab or hero was hidden
+        last = now;
+        if (!visible || calm.matches || !wide.matches) return;
+        elapsed += dt;
+        const g = drawGlobe(BASE_LONGITUDE + AMPLITUDE * Math.sin((2 * Math.PI * elapsed) / PERIOD));
+        graticule.setAttribute('d', g.graticule);
+        land.setAttribute('d', g.land);
+        routes.forEach((el, i) => el.setAttribute('d', g.routes[i]));
+        origins.forEach((el, i) => {
+          el.setAttribute('cx', String(g.origins[i].x));
+          el.setAttribute('cy', String(g.origins[i].y));
+        });
+        destination.forEach((el) => {
+          el.setAttribute('cx', String(g.destination.x));
+          el.setAttribute('cy', String(g.destination.y));
+        });
+      };
+      requestAnimationFrame(tick);
+    });
+
+    if ('requestIdleCallback' in window) requestIdleCallback(() => start(), { timeout: 3000 });
+    else setTimeout(start, 1500);
+  }
+</script>
 
 <style>
   .hero-gradient {
@@ -181,8 +236,18 @@ const G = GLOBE_SIZE;
       background: color-mix(in oklab, var(--primary-deep) 45%, transparent);
     }
   }
+  /* Dashes flow from each origin towards India (one dash period = 9 units) */
+  .route {
+    animation: flow 1.8s linear infinite;
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -18;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .blob {
+    .blob,
+    .route {
       animation: none;
     }
   }
