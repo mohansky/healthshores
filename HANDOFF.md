@@ -1,0 +1,84 @@
+# Handoff — HealthShores site
+
+Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redirects via a second custom domain; also https://healthshores.mohansky.workers.dev).
+
+## Picking this up on another machine
+
+- **Code**: `git clone https://github.com/mohansky/healthshores.git` (or `git pull`). Check that the commit "Homepage redesign from design critique" is on `origin/main`. If it isn't, it was never pushed from the Windows machine.
+- **Files not in git:** these are gitignored or untracked, so copy them over or recreate them.
+  - `.env.local`: `SITE_URL=https://www.healthshores.com`, `PUBLIC_GTM_ID=GTM-P4KGG7LF`, `PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAF5nhUCnAB1eymys`. All three values are public.
+  - `.dev.vars`: local-only Worker secrets: `RESEND_API_KEY`, plus optionally `TURNSTILE_SECRET_KEY`, `RESEND_FROM_EMAIL` and `RESEND_TO_EMAIL`. Get the key from the Resend dashboard and never commit it.
+  - `PRODUCT.md`, `.claude/` (Impeccable skill and hooks) and `.impeccable/` (saved critique) are untracked. Copy them if you want the design tooling and product context; otherwise reinstall with `npx impeccable install`.
+- **Setup**: `pnpm install`, then `npx wrangler login`. Wrangler auth doesn't carry across machines.
+- **Commands**: `pnpm dev`, `pnpm build`, `npx wrangler deploy`. Pushing to GitHub does not deploy. Every deploy is a manual `wrangler deploy`.
+
+## How it's built
+
+- Astro 5 static site with `@astrojs/cloudflare`, deployed as a Worker with an assets binding. Only `/api/contact` runs on demand.
+- Content lives in `src/content/global/site.yaml` (site info, nav, contact) and `src/content/sections/homepage.yaml` (all homepage copy, plus the hidden testimonials). The schema is in `src/content/config.ts`.
+- Styling uses Tailwind 4 and Starwind; the tokens are in `src/styles/starwind.css`. Fonts are self-hosted variable Manrope (headings) and Work Sans (body).
+- Contact form flow: `src/components/Contact.astro` posts to `src/pages/api/contact.ts`, which runs:
+  1. zod validation;
+  2. a honeypot check (`company` field);
+  3. Cloudflare Turnstile verification on the server;
+  4. a send via Resend.
+- Runtime secrets are read from `locals.runtime.env`, never `import.meta.env`.
+- Cloudflare config (`wrangler.jsonc`):
+  - `vars`: `RESEND_FROM_EMAIL` and `RESEND_TO_EMAIL`, a comma-separated recipient list.
+  - Secrets, set with `wrangler secret put`: `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY`.
+  - Custom domains for `www` and the apex, with `workers_dev: true`.
+
+## Done
+
+- Contact details: info@healthshores.com, +91 98453 50837, and WhatsApp on the same number.
+- Custom domains healthshores.com and www, with canonical URLs and the sitemap on www. The sitemap is at `/sitemap-index.xml`, ready to submit in Search Console.
+- SEO: per-page titles and descriptions, 1200×630 OG images, JSON-LD, trailing slashes.
+- Legal pages `/privacy/`, `/terms/` and `/disclaimer/`. The privacy page covers India's DPDP Act, Cloudflare, Resend and Google Analytics/Ads.
+- Contact form security: Resend key moved to Cloudflare secrets, Turnstile, honeypot, consent checkbox, server-side validation. I tested it live and enquiries arrive.
+- Analytics: GTM is loaded with the standard snippet; Partytown was removed.
+- Placeholder testimonials and social links are hidden. Blog post dates are spread out.
+- Repo renamed to `mohansky/healthshores`; the tsconfig `baseUrl` warning is fixed.
+- Homepage redesign after the `/impeccable critique` (scored 22/40; all 41 findings addressed, except the two items under "Needs input"):
+  - copy rewritten for patients from Africa and the Middle East;
+  - lime primary CTA plus a WhatsApp CTA;
+  - Services rebuilt as grouped checklists and Process as numbered steps;
+  - new FAQ section;
+  - form errors and success shown as persistent states;
+  - mobile contact bar;
+  - skip link and scroll-spy navigation;
+  - contrast fixes to meet WCAG AA;
+  - eyebrow badges removed;
+  - footer and logo-wordmark fixes.
+
+## Decisions made (don't revisit unless the owner asks)
+
+- **Audience:** patients and families from Africa and the Middle East. Positioning is "treatment in India, coordinated for you" and **free for patients**.
+- **Payments** go directly to the hospital, including the booking deposit. Keep the deposit wording as it is.
+- **Sender** stays `Health Shores <mail@mohankumar.dev>` for now. The backup recipient is listed in `wrangler.jsonc`.
+- **GTM stays**, because Google Ads is planned. Cloudflare Web Analytics may be added alongside it.
+- **Claims:** no unverified ones (patient counts, ratings, partner hospitals, accreditations) until there is real evidence. The FAQ uses confirmed facts only.
+- **Testimonials and social links** stay hidden until real ones exist.
+- **Design rules** follow Impeccable's craft floor:
+  - no eyebrow/kicker labels above headings;
+  - no side-stripe borders;
+  - no identical icon-card grids;
+  - body text measure of 65–75ch.
+- **Asking questions:** the owner prefers questions as plain text, not the interactive question widget.
+
+## Needs input from the owner
+
+1. **Real team and office photos** to replace the stock images (critique finding F27).
+2. **Reply hours and timezone**, e.g. "Mon–Sat, 9am–7pm IST", to back up "reply within 24 hours" (F36).
+3. **Rotate the Resend API key** if not already done. The old key was public in git history from October 2025.
+4. **Rotate the Turnstile secret** if this chat log is ever shared, since the secret was pasted in it.
+5. **Blog claim:** check or remove "Post-Treatment Cost Guarantee" in the medical-cost-comparison post.
+
+## Next steps
+
+1. Push: `git push`. The redesign and this handoff are committed locally only.
+2. Decide whether to commit `PRODUCT.md`, `.claude/skills/impeccable` and `.impeccable/` (excluding `config.local.json`). Never commit `.claude/settings.local.json` (already ignored by a global gitignore), `.env.local` or `.dev.vars`.
+3. Enable Cloudflare Web Analytics: Dashboard → Analytics & Logs → Web Analytics → add site, automatic setup.
+4. Submit the sitemap in Search Console.
+5. Optionally make the GitHub repo private: Settings → General → Danger Zone → Change visibility.
+6. When photos and hours arrive, update `homepage.yaml` and the images in `src/assets/`, then rebuild and deploy.
+7. Optional follow-ups: run `/impeccable audit` on the blog and legal pages; move to a branded sender domain on Resend; add real testimonials once you have consent.
