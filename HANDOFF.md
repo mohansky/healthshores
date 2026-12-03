@@ -48,7 +48,12 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
 - The About image is abstract art in the hero's style, drawn by `scripts/make-covers.mjs` (usage at the top of the file). The blog uses its original cover photos (the owner's choice, 3 December 2026); the script can still draw abstract covers for them if wanted.
 - Branded 404 page (`src/pages/404.astro`), served by the Worker with a 404 status. The header logo is now the mark plus a Manrope "HealthShores" wordmark, matching the footer. The Latin fonts are preloaded.
 - Impeccable audit reports are saved in `.impeccable/audit/`. The latest whole-site audit scored 16/20, and every finding in it has since been fixed.
-- All commits are pushed to `origin/main`, and the live site matches `main`.
+- Later on 3 December 2026, all deployed:
+  - the cost-comparison cover is cropped to the three people, leaving out the made-up bar chart;
+  - the hero globe has 21 routes, dashes that flow towards India, and a gentle sway on wide screens;
+  - the logo symbol sits as a faint watermark behind the hero text;
+  - dark mode follows the system setting.
+- All commits are pushed to `origin/main`, and the live site matches `main` (Worker version `15fbd3d9`).
 - Homepage redesign after the `/impeccable critique` (scored 22/40; all 41 findings addressed, except the two items under "Needs input"):
   - copy rewritten for patients from Africa and the Middle East;
   - lime primary CTA plus a WhatsApp CTA;
@@ -70,6 +75,8 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
 - **Claims:** no unverified ones (patient counts, ratings, partner hospitals, accreditations) until there is real evidence. The FAQ uses confirmed facts only.
 - **Testimonials and social links** stay hidden until real ones exist.
 - **Blog images:** keep the original cover photos (chosen 3 December 2026 over the abstract covers). The hero and About section stay abstract. The medical-cost-comparison cover is cropped to the people only, leaving out the original's chart of made-up percentages.
+- **Eastern routes:** the globe also shows Dhaka, Kathmandu, Yangon and Bangkok, kept by the owner even though the hero copy names only Africa and the Middle East. If those markets become official, update the hero subtitle to match.
+- **Dark mode:** follows the system setting only, with no toggle, by the owner's choice.
 - **Design rules** follow Impeccable's craft floor:
   - no eyebrow/kicker labels above headings;
   - no side-stripe borders;
