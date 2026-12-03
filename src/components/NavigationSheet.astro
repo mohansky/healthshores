@@ -6,7 +6,7 @@ import SheetTrigger from "./starwind/sheet/SheetTrigger.astro";
 import SheetContent from "./starwind/sheet/SheetContent.astro";
 import SheetHeader from "./starwind/sheet/SheetHeader.astro";
 import SheetTitle from "./starwind/sheet/SheetTitle.astro";
-import SheetDescription from "./starwind/sheet/SheetDescription.astro"; 
+import SheetDescription from "./starwind/sheet/SheetDescription.astro";
 import IconHSLogo from "./icons/IconHSLogo.astro";
 
 const globalData = await getEntry("global", "site");
@@ -21,115 +21,105 @@ type NavItem = {
 };
 ---
 
-<nav
-  class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200"
->
+<header class="fixed top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-sm">
   <div class="container mx-auto px-4">
-    <div class="flex items-center justify-between h-20">
-      <!-- Logo -->
-      <a href="/" class="flex items-center space-x-2" title="home">
-        <IconHSLogo class="w-20 h-20" /> 
-        <span class="sr-only">{site.name}</span>
+    <div class="flex h-20 items-center justify-between gap-6">
+      <a href="/" class="flex items-center">
+        <IconHSLogo class="h-20 w-20" />
+        <span class="sr-only">{site.name} home</span>
       </a>
 
-      <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center space-x-8">
+      <nav aria-label="Main" class="hidden items-center gap-8 md:flex">
         {
           navigation.map((item: NavItem) => (
             <a
               href={item.href}
-              class="text-gray-700 hover:text-primary transition-colors font-medium"
-              title={`Go to ${item.label}`}
+              data-nav-link
+              class="font-medium text-foreground/80 transition-colors hover:text-primary aria-[current=true]:text-primary"
             >
               {item.label}
             </a>
           ))
         }
-      </div>
+        <Button href="/#contact" variant="primary">Send an enquiry</Button>
+      </nav>
 
-      <!-- CTA Button -->
-      <!-- <div class="hidden md:block">
-        <Button href="#contact" variant="primary">Get Started</Button>
-      </div> -->
-
-      <!-- Mobile Menu with Sheet -->
       <div class="md:hidden">
         <Sheet>
           <SheetTrigger asChild>
-            <button
-              class="p-2 text-gray-700 hover:text-primary"
-              aria-label="Toggle menu"
-            >
-              <svg
-                class="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M4 6h16M4 12h16M4 18h16"></path>
+            <button class="p-2 text-foreground hover:text-primary" aria-label="Open menu">
+              <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
               </svg>
             </button>
           </SheetTrigger>
           <SheetContent side="right" class="w-screen">
             <SheetHeader class="text-center">
               <SheetTitle>{site.name}</SheetTitle>
-              <SheetDescription>
-                Navigate to any section of our website
-              </SheetDescription>
+              <SheetDescription>Menu</SheetDescription>
             </SheetHeader>
-            <div class="flex flex-col items-center space-y-4 mt-8">
+            <nav aria-label="Mobile" class="mt-8 flex flex-col items-center gap-4 px-6">
               {
                 navigation.map((item: NavItem) => (
                   <a
                     href={item.href}
-                    class="sheet-nav-link text-lg text-foreground hover:text-primary transition-colors font-medium py-2"
-                    title={`Go to ${item.label}`}
+                    class="sheet-nav-link py-2 text-lg font-medium text-foreground transition-colors hover:text-primary"
                   >
                     {item.label}
                   </a>
                 ))
               }
-              <!-- <div class="pt-4 w-full px-4">
-                <Button href="#contact" variant="primary" class="w-full sheet-nav-link">
-                  Get Started
-                </Button>
-              </div> -->
-            </div>
+              <Button href="/#contact" variant="primary" size="lg" class="sheet-nav-link mt-4 w-full">
+                Send an enquiry
+              </Button>
+            </nav>
           </SheetContent>
         </Sheet>
       </div>
     </div>
   </div>
-</nav>
+</header>
 
 <script>
   // Close sheet when navigation links are clicked
   const setupSheetClose = () => {
     const sheet = document.querySelector('.starwind-sheet');
     if (!sheet) return;
-
-    const sheetLinks = sheet.querySelectorAll('.sheet-nav-link');
     const sheetCloseButton = sheet.querySelector('.starwind-dialog-close');
-
-    sheetLinks.forEach((link) => {
-      link.addEventListener('click', (e) => {
-        // Small delay to allow navigation to start
-        setTimeout(() => {
-          if (sheetCloseButton) {
-            (sheetCloseButton as HTMLButtonElement).click();
-          }
-        }, 100);
+    sheet.querySelectorAll('.sheet-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        setTimeout(() => (sheetCloseButton as HTMLButtonElement | null)?.click(), 100);
       });
     });
   };
 
-  // Run on initial load
-  setupSheetClose();
+  // Mark the nav link for the section currently in view
+  const setupScrollSpy = () => {
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+    const byId = new Map<string, HTMLAnchorElement>();
+    links.forEach((link) => {
+      const hash = new URL(link.href).hash.slice(1);
+      if (hash && new URL(link.href).pathname === location.pathname) byId.set(hash, link);
+    });
+    const sections = [...byId.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0) return;
 
-  // Re-run after Astro page transitions
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((l) => l.removeAttribute('aria-current'));
+          byId.get(entry.target.id)?.setAttribute('aria-current', 'true');
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((s) => observer.observe(s));
+  };
+
+  setupSheetClose();
+  setupScrollSpy();
   document.addEventListener('astro:page-load', setupSheetClose);
 </script>

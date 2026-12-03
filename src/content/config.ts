@@ -10,6 +10,7 @@ const globalData = defineCollection({
       description: z.string(),
       email: z.string().email(),
       phone: z.string(),
+      whatsapp: z.string().optional(),
       address: z.string().optional(),
     }),
     navigation: z.array(
@@ -46,21 +47,16 @@ const sections = defineCollection({
             text: z.string(),
             href: z.string(),
           }),
-          stats: z.array(
-            z.object({
-              value: z.string(),
-              label: z.string(),
-            })
-          ),
+          assurances: z.array(z.string()),
           backgroundImage: image().optional(),
         })
         .optional(),
       about: z
         .object({
-          badge: z.string(),
           title: z.string(),
           description: z.array(z.string()),
           image: image().optional(),
+          imageAlt: z.string().optional(),
           features: z.array(
             z.object({
               title: z.string(),
@@ -71,25 +67,19 @@ const sections = defineCollection({
         .optional(),
       services: z
         .object({
-          badge: z.string(),
           title: z.string(),
-          introText: z.string(),
-          whyChooseUs: z.string(),
+          lead: z.string(),
           commitment: z.string(),
           items: z.array(
             z.object({
               title: z.string(),
-              description: z.string(),
-              icon: z.string(),
               features: z.array(z.string()),
-              image: image().optional(),
             })
           ),
         })
         .optional(),
       process: z
         .object({
-          badge: z.string(),
           title: z.string(),
           description: z.string(),
           steps: z.array(
@@ -105,6 +95,17 @@ const sections = defineCollection({
             text: z.string(),
             description: z.string(),
           }),
+        })
+        .optional(),
+      faq: z
+        .object({
+          title: z.string(),
+          items: z.array(
+            z.object({
+              question: z.string(),
+              answer: z.string(),
+            })
+          ),
         })
         .optional(),
       testimonials: z

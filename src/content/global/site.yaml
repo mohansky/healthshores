@@ -1,20 +1,20 @@
 # yaml-language-server: $schema=../../../.astro/collections/global.schema.json
 site:
   name: HealthShores
-  title: HealthShores - Premier Medical Tourism Consultancy
-  description: Your trusted partner for world-class, affordable medical treatment in India. We connect international patients with India's top hospitals and coordinate every aspect of your medical journey.
+  title: HealthShores | Medical treatment in India, coordinated for you
+  description: Medical treatment in India, coordinated for patients and families from Africa and the Middle East. We help you choose a hospital and handle visa, travel and follow-up. Free for patients.
   email: info@healthshores.com
   phone: "+91 98453 50837"
+  # WhatsApp number in international format, digits only (used for wa.me links)
+  whatsapp: "919845350837"
   address: "60 Feet Road, Koramangala, 6th Block, Bengaluru - 560095"
 
 navigation:
-  - label: Home
-    href: "/#home"
   - label: About
     href: "/#about"
   - label: Services
     href: "/#services"
-  - label: Process
+  - label: How it works
     href: "/#process"
   # Hidden until real testimonials are available
   # - label: Testimonials

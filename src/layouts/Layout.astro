@@ -1,6 +1,7 @@
 ---
 import Footer from "@/components/Footer.astro";
 import NavigationSheet from "@/components/NavigationSheet.astro";
+import MobileContactBar from "@/components/MobileContactBar.astro";
 import Head from "@/components/Head.astro";
 import "@/styles/starwind.css";
 
@@ -25,10 +26,12 @@ const props = Astro.props;
   <head>
     <Head {...props} />
   </head>
-  <body>
-    <NavigationSheet/>
+  <body class="pb-[76px] md:pb-0">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Skip to content</a>
+    <NavigationSheet />
     <slot />
     <Footer />
+    <MobileContactBar />
   </body>
 </html>
 

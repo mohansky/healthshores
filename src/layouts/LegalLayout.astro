@@ -1,6 +1,5 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Badge from "@/components/starwind/badge/Badge.astro";
 
 interface Props {
   title: string;
@@ -12,11 +11,10 @@ const { title, description, updated } = Astro.props;
 ---
 
 <Layout title={`${title} | HealthShores`} description={description}>
-  <main class="pt-20">
+  <main id="main" class="pt-20">
     <section class="py-16 bg-muted">
       <div class="container mx-auto px-4">
         <div class="max-w-3xl mx-auto">
-          <Badge variant="primary" class="mb-4">Legal</Badge>
           <h1 class="text-4xl md:text-5xl font-bold text-foreground mb-4">{title}</h1>
           <p class="text-muted-foreground">Last updated: {updated}</p>
         </div>
@@ -73,8 +71,8 @@ const { title, description, updated } = Astro.props;
     text-underline-offset: 2px;
   }
   .legal-content .callout {
-    border-left: 4px solid var(--primary);
-    background: var(--muted);
+    border: 1px solid color-mix(in oklab, var(--primary) 35%, transparent);
+    background: color-mix(in oklab, var(--primary) 6%, var(--background));
     padding: 1rem 1.25rem;
     border-radius: 0.5rem;
     margin: 1.5rem 0;

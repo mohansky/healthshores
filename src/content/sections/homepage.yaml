@@ -1,141 +1,127 @@
 # yaml-language-server: $schema=../../../.astro/collections/sections.schema.json
+# Copy rule (PRODUCT.md): only claims HealthShores can stand behind. No accreditations,
+# patient numbers, hospital names, ratings or testimonials until real ones exist.
 hero:
-  title: "World-Class Healthcare at Affordable Prices"
-  subtitle: "Your trusted partner in medical tourism. Access India's top hospitals and specialists, with complete support from your first enquiry to your recovery back home."
+  title: "Treatment in India, arranged for you and your family"
+  subtitle: "We help patients from Africa and the Middle East find the right hospital and specialist in India, then take care of the visa, travel, stay and follow-up."
   primaryCta:
-    text: "Get Free Consultation"
+    text: "Send a free enquiry"
     href: "#contact"
   secondaryCta:
-    text: "Explore Services"
-    href: "#services"
-  stats:
-    - value: "500+"
-      label: "Happy Patients"
-    - value: "50+"
-      label: "Partner Hospitals"
-    - value: "15+"
-      label: "Countries"
+    text: "Chat on WhatsApp"
+    href: "whatsapp"
+  assurances:
+    - "Free for patients"
+    - "You pay the hospital directly"
+    - "Reply within 24 hours"
   backgroundImage: "../../assets/hero.jpg"
 
 about:
-  badge: "About HealthShores"
-  title: "Your Journey to Better Health Starts Here"
+  title: "One team for the whole journey"
   description:
-    - "HealthShores (HS) is a premier medical tourism company based in Bengaluru, Karnataka, India. We specialize in helping patients and their families from around the world access world-class medical treatment through our extensive network of top-tier hospitals across India. Our mission is to make state-of-the-art healthcare affordable and accessible to people globally, eliminating the long waiting periods often experienced in other countries."
-    - "With years of experience in the healthcare industry, our team understands the complexities of international medical travel. We handle every detail from initial consultation to post-treatment follow-up, ensuring a seamless, stress-free experience."
+    - "HealthShores is a medical tourism facilitator based in Bengaluru, India. We help patients and their families from abroad find a hospital and specialist in India that suit their condition and budget."
+    - "Then we coordinate everything around the treatment, from your first message to your follow-up at home, so you and your family can focus on getting well."
   image: "../../assets/about-image.jpg"
+  imageAlt: "A doctor explaining a diagram on a tablet to a couple during a consultation"
   features:
-  - title: Top Hospital Network in India
-    description: Access to premier, internationally accredited hospitals across India, offering cutting-edge medical treatments without lengthy waiting periods
-  - title: Affordable Healthcare Solutions
-    description: Commitment to providing state-of-the-art medical care at competitive prices that suit various budgets
-  - title: Comprehensive Patient Support
-    description: Personalized guidance throughout the entire medical journey, with expertise in coordinating between patients, families, and healthcare providers internationally
+  - title: Free for patients
+    description: We never charge patients for our services. You pay the hospital directly, so you always know what you are paying for.
+  - title: Hospitals chosen with you
+    description: We share treatment options and cost estimates from hospitals across India, based on your condition and budget. You decide.
+  - title: Support for your family
+    description: Regular updates for family at home, and help with travel and accommodation for anyone travelling with you.
 
 services:
-  badge: "Our Services"
-  title: "What We Do"
-  introText: "Every year, thousands of patients travel internationally seeking specialized medical treatments. At HealthShores, we provide comprehensive medical travel assistance to help you navigate every step of your healthcare journey abroad with confidence and ease."
-  whyChooseUs: "Patients from around the world trust us because we offer more than just hospital referrals. We help you select the best hospital based on your specific medical needs, connect you with world-class clinical expertise, and ensure transparent, competitive treatment costs with no hidden fees. Our services include complete visa assistance and full local support, from hotel arrangements and currency exchange to translators and airport transfers."
-  commitment: "We believe quality healthcare should be accessible to everyone. That's why we never charge patients for our services. All payments are made directly to the hospitals, ensuring complete transparency. Our goal is to help you receive the best possible medical treatment at affordable prices, allowing you to focus on what matters most: your health and recovery."
+  title: "What we take care of"
+  lead: "We help you choose a hospital that fits your medical needs and budget, get clear cost estimates with no hidden fees, and handle the practical side of travelling for treatment."
+  commitment: "We never charge patients. All payments, including any booking deposit, go directly to the hospital."
   items:
-    - title: "Medical Coordination"
-      description: "Expert guidance in selecting the right healthcare providers and treatment options for your needs."
-      icon: "clipboard"
+    - title: "Medical coordination"
       features:
-        - "Doctor and hospital selection"
+        - "Hospital and specialist options for your condition"
         - "Second opinions"
-        - "Quotes from top hospitals across India"
-    - title: "Pre-Travel Support"
-      description: "Comprehensive preparation to ensure you're fully ready before departure."
-      icon: "document"
-      features:
+        - "Cost estimates from hospitals across India"
         - "Appointment scheduling"
-        - "Comprehensive consultation"
-        - "Address all concerns before departure"
-    - title: "Travel Assistance"
-      description: "Complete support for all your travel and accommodation needs."
-      icon: "home"
+    - title: "Visa and travel"
       features:
-        - "Visa processing support"
+        - "Medical visa support"
         - "Flight guidance"
-        - "Hotel booking assistance"
-    - title: "On-Ground Care"
-      description: "Round-the-clock local support throughout your entire medical journey."
-      icon: "users"
+        - "Hotel and accommodation booking"
+        - "Currency exchange help"
+    - title: "While you're in India"
       features:
         - "Airport pickup and drop-off"
         - "24/7 local assistance"
-        - "Support throughout your stay"
-    - title: "Communication Services"
-      description: "Professional language support and regular updates to keep your family informed."
-      icon: "heart"
+        - "Professional translators"
+        - "Sightseeing, if you'd like"
+    - title: "Keeping in touch"
       features:
-        - "Professional translator services"
-        - "Regular medical updates"
-        - "Family communication support"
-    - title: "Additional Services"
-      description: "Extra services to enhance your medical travel experience."
-      icon: "currency"
-      features:
-        - "Local tourism arrangements"
-        - "Available upon request"
-        - "Customized to your needs"
+        - "Regular updates for your family"
+        - "Follow-up with your treating doctor after you return home"
 
 process:
-  badge: "How It Works"
-  title: "Your Journey in 6 Simple Steps"
-  description: "We've streamlined the medical tourism process to make it easy, transparent, and stress-free."
+  title: "How it works"
+  description: "Six steps, from your first message to your follow-up at home."
   steps:
     - title: "Contact us"
       icon: "IconContactUs"
-      description: "Share your medical needs with us through a free, confidential consultation. We'll review your medical history and understand your requirements."
+      description: "Tell us about the patient's condition in a free, confidential enquiry by form, email or WhatsApp. We'll review it and reply within 24 hours."
       tags:
-       - Visit our website and social media
-       - Send your request
-       - Get in touch with our doctors' assistants
-    - title: "Initial Consultation"
+       - Share the condition and any medical reports you have
+       - Speak with a HealthShores coordinator
+    - title: "Initial consultation"
       icon: "IconInitialConsultation"
-      description: "Receive personalized treatment recommendations from top specialists, along with transparent cost estimates from accredited facilities."
+      description: "Receive treatment options from specialists and cost estimates from hospitals, so you can compare before you decide."
       tags:
-       - Receive initial consultation
-       - Send your photos
-       - Receive cost estimate
-    - title: "Book your surgery"
+       - Send your reports and photos
+       - Get treatment options and cost estimates
+    - title: "Book your treatment"
       icon: "IconBookSurgery"
-      description: "Once you're happy with your treatment plan, confirm your booking with a deposit paid directly to the hospital, and we'll secure your surgery date with your chosen specialist."
+      description: "Once you're happy with your treatment plan, confirm your booking with a deposit paid directly to the hospital, and we'll secure your date with your chosen specialist."
       tags:
-       - Pay a deposit online
-       - Fix your appointment
-    - title: "Prepare to Travel"
+       - Pay a deposit directly to the hospital
+       - Confirm your treatment date
+    - title: "Prepare to travel"
       icon: "IconPrepareTravel"
-      description: "We handle all logistics including flights, visas, accommodation, and local transportation. Your personal coordinator ensures everything runs smoothly."
+      description: "We handle the logistics, including your visa, flights, accommodation and local transport. Your coordinator makes sure everything is ready."
       tags:
-      - Receive pre-surgery & travel consultation
-      - Plan your trip
-      - Apply & receive a visa if necessary
-      - Book your flight & hotel
-    - title: "Treatment & Care"
+      - Pre-treatment and travel consultation
+      - Medical visa application
+      - Flights and accommodation
+    - title: "Treatment and care"
       icon: "IconTreatmentCare"
-      description: "Receive world-class medical care at your chosen facility. Your coordinator stays with you throughout, providing language support and medical advocacy."
+      description: "Your coordinator stays in touch throughout your stay, with translators and help communicating with your care team."
       tags:
-      - Get picked up at the airport
-      - Receive 24h assistance
-      - Do the pre-surgery visit and tests
-      - Receive treatment at the hospital
-      - Have a post-op doctor visit
-      - Recover
-      - Go sightseeing (optional)
-    - title: "Follow-Up"
+      - Airport pickup and 24/7 local help
+      - Tests, treatment and recovery at the hospital
+      - Sightseeing, if you'd like
+    - title: "Follow-up"
       icon: "IconFollowUp"
-      description: "Post-treatment support continues with recovery assistance, follow-up appointments, and telemedicine consultations to ensure optimal outcomes."
+      description: "Back home, we help you stay in touch with your treating doctor for follow-up appointments and video consultations."
       tags:
-      - Fly back home
-      - Receive Follow-ups
-      - Keep in touch with your doctor 
+      - Fly home
+      - Follow-ups with your doctor
   cta:
-    text: "Schedule Free Consultation"
-    description: "Ready to start your medical journey?"
+    text: "Send a free enquiry"
+    description: "Ready to talk it through? There's no cost and no obligation."
+
+faq:
+  title: "Common questions"
+  items:
+    - question: "Do you charge patients?"
+      answer: "No. Our service is free for patients. You pay the hospital directly for your treatment, and you pay travel and accommodation costs to those providers."
+    - question: "Who do I pay, and when?"
+      answer: "All treatment payments, including any deposit to book your treatment, go directly to the hospital under its own terms. HealthShores never takes payment for treatment."
+    - question: "Can a family member travel with me?"
+      answer: "Yes. India offers medical attendant visas for family members travelling with a patient, and we help arrange their travel and accommodation as well."
+    - question: "Will someone speak my language?"
+      answer: "We can arrange professional translators to support you during your stay in India."
+    - question: "How do I send my medical reports?"
+      answer: "Mention in your enquiry which reports you have. When we reply, we'll tell you how to send them so specialists can review your case."
+    - question: "Is HealthShores a hospital?"
+      answer: "No. We are a facilitator. Diagnosis, treatment and medical decisions are made by the independent hospitals and doctors who treat you. See our Medical Disclaimer for more."
+    - question: "How quickly will I hear back?"
+      answer: "We reply to every enquiry within 24 hours."
 
 testimonials:
   badge: "Testimonials"
