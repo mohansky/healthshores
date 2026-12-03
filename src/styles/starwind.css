@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/forms";
-@variant dark (&:where(.dark, .dark *));
+/* Dark mode follows the system setting; there is no toggle */
+@variant dark (@media (prefers-color-scheme: dark));
 
 @theme {
   --animate-accordion-down: accordion-down 0.2s ease-out;
@@ -100,32 +101,41 @@
     --radius: 0.625rem;
   }
 
-  .dark {
-    --background: oklch(0.15 0.004 247);
-    --foreground: oklch(0.98 0.002 247);
-    --card: oklch(0.15 0.004 247);
-    --card-foreground: oklch(0.98 0.002 247);
-    --popover: oklch(0.15 0.004 247);
-    --popover-foreground: oklch(0.98 0.002 247);
-    --primary: oklch(0.6155 0.0795 193.12);
-    --primary-foreground: oklch(0.98 0.002 247);
-    --secondary: oklch(0.8137 0.1764 120.5);
-    --secondary-foreground: oklch(0.15 0.004 247);
-    --muted: oklch(0.18 0.005 247);
-    --muted-foreground: oklch(0.67 0.012 247);
-    --accent: oklch(0.5223 0.1433 136.1);
-    --accent-foreground: oklch(0.96 0.004 247);
-    --info: oklch(0.78 0.12 225);
-    --info-foreground: oklch(0.19 0.04 225);
-    --success: oklch(0.78 0.14 145);
-    --success-foreground: oklch(0.19 0.05 145);
-    --warning: oklch(0.78 0.14 85);
-    --warning-foreground: oklch(0.19 0.05 85);
-    --error: oklch(0.6 0.24 25);
-    --error-foreground: oklch(0.98 0.002 247);
-    --border: oklch(0.25 0.006 247);
-    --input: oklch(0.25 0.006 247);
-    --outline: oklch(0.55 0.22 264);
+  /* Dark: deep teal-tinted surfaces from the brand, a lighter teal for links and buttons */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: oklch(0.18 0.014 205);
+      --foreground: oklch(0.95 0.006 200);
+      --card: oklch(0.21 0.017 205);
+      --card-foreground: oklch(0.95 0.006 200);
+      --popover: oklch(0.21 0.017 205);
+      --popover-foreground: oklch(0.95 0.006 200);
+      --primary: oklch(0.72 0.09 192);
+      --primary-foreground: oklch(0.17 0.02 200);
+      --primary-deep: oklch(0.24 0.045 200);
+      --secondary: oklch(0.8137 0.1764 120.5);
+      --secondary-foreground: oklch(0.22 0.04 130);
+      --muted: oklch(0.23 0.017 205);
+      --muted-foreground: oklch(0.74 0.014 205);
+      --accent: oklch(0.72 0.15 136);
+      --accent-foreground: oklch(0.17 0.02 200);
+      --info: oklch(0.78 0.12 225);
+      --info-foreground: oklch(0.19 0.04 225);
+      --success: oklch(0.78 0.14 145);
+      --success-foreground: oklch(0.19 0.05 145);
+      --warning: oklch(0.78 0.14 85);
+      --warning-foreground: oklch(0.19 0.05 85);
+      --error: oklch(0.68 0.2 25);
+      --error-foreground: oklch(0.17 0.02 200);
+      --border: oklch(0.31 0.016 205);
+      --input: oklch(0.5 0.016 205);
+      --outline: oklch(0.78 0.09 192);
+    }
+    /* The footer inverts the page colours in light mode; in dark mode it becomes a deep teal band */
+    .site-footer {
+      --foreground: var(--primary-deep);
+      --background: oklch(0.97 0.004 200);
+    }
   }
 
   * {
