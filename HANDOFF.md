@@ -43,7 +43,7 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
 - Removed the unverified "Post-Treatment Cost Guarantee" claim from the medical-cost-comparison blog post. It is deployed.
 - Hero: the AI-generated family photo (720×480, blurry when stretched) is replaced by the globe and gradient described above. `hero.jpg` and the `backgroundImage` content field are removed. It is deployed.
 - Blog and legal audit fixes: unverified claims removed from all posts and the blog index (the welcome post was rewritten from confirmed facts only), the surrogacy line corrected, links underlined, card titles made headings, reading width capped at about 72 characters, tag chips removed, day-month-year dates, an enquiry section and related guides at the end of every article, and a contents list on the privacy policy.
-- Blog covers and the About image are abstract art in the hero's style, drawn by `scripts/make-covers.mjs` (usage at the top of the file). Add an entry there for each new post.
+- The About image is abstract art in the hero's style, drawn by `scripts/make-covers.mjs` (usage at the top of the file). The blog uses its original cover photos (the owner's choice, 3 December 2026); the script can still draw abstract covers for them if wanted.
 - Branded 404 page (`src/pages/404.astro`), served by the Worker with a 404 status. The header logo is now the mark plus a Manrope "HealthShores" wordmark, matching the footer. The Latin fonts are preloaded.
 - Impeccable audit reports are saved in `.impeccable/audit/`. The latest whole-site audit scored 16/20, and every finding in it has since been fixed.
 - All commits are pushed to `origin/main`, and the live site matches `main`.
@@ -76,7 +76,7 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
 
 ## Needs input from the owner
 
-1. **Real team and office photos** (critique finding F27). No stock or AI photos remain: the hero, About section and blog use abstract art. A real photo could replace the About panel (`about.image` in `homepage.yaml`).
+1. **Real team and office photos** (critique finding F27). The hero and About section use abstract art; the blog keeps its original cover photos. A real photo could replace the About panel (`about.image` in `homepage.yaml`).
 2. **Reply hours and timezone**, e.g. "Mon–Sat, 9am–7pm IST", to back up "reply within 24 hours" (F36).
 3. **Rotate the Resend API key** if not already done. The old key was public in git history from October 2025.
 4. **Rotate the Turnstile secret** if this chat log is ever shared, since the secret was pasted in it.

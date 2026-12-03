@@ -1,7 +1,8 @@
 // Generates abstract blog covers (SVG) in the hero's visual language.
 // Usage: node scripts/make-covers.mjs . /tmp/covers  then for each SVG:
 //   magick -density 96 <name>.svg -quality 85 -strip src/assets/blog/<name>.jpg
-// Add a new entry to `covers` (keyed by the post slug) for each new post.
+// The blog currently uses its original cover photos; the post entries below are kept as an option.
+// To use one, render it and save it over src/assets/blog/<slug>.jpg.
 // about-journey is cropped to 4:3 instead: add `-gravity center -crop 1200x900+0+0 +repage`
 // and save it as src/assets/about-journey.jpg.
 import { createRequire } from 'node:module';
