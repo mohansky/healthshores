@@ -4,12 +4,13 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
 
 ## Picking this up on another machine
 
-- **Code**: `git clone https://github.com/mohansky/healthshores.git` (or `git pull`). Check that the commit "Homepage redesign from design critique" is on `origin/main`. If it isn't, it was never pushed from the Windows machine.
+- **Code**: `git clone https://github.com/mohansky/healthshores.git` (or `git pull`). Use a real clone: a GitHub ZIP download has no `.git`, `.gitignore` or `.npmrc`.
+- **Machines**: work moved from Windows to a Linux machine (Omarchy) on 3 December 2026. That machine has a git checkout, `gh` logged in (it handles `git push`), and Wrangler logged in.
 - **Files not in git:** these are gitignored or untracked, so copy them over or recreate them.
   - `.env.local`: `SITE_URL=https://www.healthshores.com`, `PUBLIC_GTM_ID=GTM-P4KGG7LF`, `PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAF5nhUCnAB1eymys`. All three values are public.
   - `.dev.vars`: local-only Worker secrets: `RESEND_API_KEY`, plus optionally `TURNSTILE_SECRET_KEY`, `RESEND_FROM_EMAIL` and `RESEND_TO_EMAIL`. Get the key from the Resend dashboard and never commit it.
-  - `PRODUCT.md`, `.claude/` (Impeccable skill and hooks) and `.impeccable/` (saved critique) are untracked. Copy them if you want the design tooling and product context; otherwise reinstall with `npx impeccable install`.
-- **Setup**: `pnpm install`, then `npx wrangler login`. Wrangler auth doesn't carry across machines.
+  - `PRODUCT.md` (not copied to the Linux machine, so it may only exist on the Windows one), `.claude/` (Impeccable skill and hooks) and `.impeccable/` (saved critique) are untracked. Copy them if you want the design tooling and product context; otherwise reinstall with `npx impeccable install`.
+- **Setup**: `pnpm install`, then `npx wrangler login`, then `gh auth login` (answer Yes to "Authenticate Git"). Neither login carries across machines. `pnpm-workspace.yaml` already approves the native build scripts (esbuild, sharp, workerd, tailwind oxide).
 - **Commands**: `pnpm dev`, `pnpm build`, `npx wrangler deploy`. Pushing to GitHub does not deploy. Every deploy is a manual `wrangler deploy`.
 
 ## How it's built
@@ -38,6 +39,8 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
 - Analytics: GTM is loaded with the standard snippet; Partytown was removed.
 - Placeholder testimonials and social links are hidden. Blog post dates are spread out.
 - Repo renamed to `mohansky/healthshores`; the tsconfig `baseUrl` warning is fixed.
+- Removed the unverified "Post-Treatment Cost Guarantee" claim from the medical-cost-comparison blog post. It is deployed.
+- All commits are pushed to `origin/main`, and the live site matches `main`.
 - Homepage redesign after the `/impeccable critique` (scored 22/40; all 41 findings addressed, except the two items under "Needs input"):
   - copy rewritten for patients from Africa and the Middle East;
   - lime primary CTA plus a WhatsApp CTA;
@@ -71,14 +74,12 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
 2. **Reply hours and timezone**, e.g. "Mon–Sat, 9am–7pm IST", to back up "reply within 24 hours" (F36).
 3. **Rotate the Resend API key** if not already done. The old key was public in git history from October 2025.
 4. **Rotate the Turnstile secret** if this chat log is ever shared, since the secret was pasted in it.
-5. **Blog claim:** check or remove "Post-Treatment Cost Guarantee" in the medical-cost-comparison post.
 
 ## Next steps
 
-1. Push: `git push`. The redesign and this handoff are committed locally only.
-2. Decide whether to commit `PRODUCT.md`, `.claude/skills/impeccable` and `.impeccable/` (excluding `config.local.json`). Never commit `.claude/settings.local.json` (already ignored by a global gitignore), `.env.local` or `.dev.vars`.
-3. Enable Cloudflare Web Analytics: Dashboard → Analytics & Logs → Web Analytics → add site, automatic setup.
-4. Submit the sitemap in Search Console.
-5. Optionally make the GitHub repo private: Settings → General → Danger Zone → Change visibility.
-6. When photos and hours arrive, update `homepage.yaml` and the images in `src/assets/`, then rebuild and deploy.
-7. Optional follow-ups: run `/impeccable audit` on the blog and legal pages; move to a branded sender domain on Resend; add real testimonials once you have consent.
+1. Decide whether to commit `PRODUCT.md`, `.claude/skills/impeccable` and `.impeccable/` (excluding `config.local.json`). Never commit `.claude/settings.local.json`, `.env.local` or `.dev.vars`. `.env.local` and `.dev.vars` are in the repo's `.gitignore`; `.claude/settings.local.json` is ignored only by the global gitignore (`~/.config/git/ignore`), so add it to the repo's `.gitignore` before committing anything under `.claude/`.
+2. Enable Cloudflare Web Analytics: Dashboard → Analytics & Logs → Web Analytics → add site, automatic setup.
+3. Submit the sitemap in Search Console.
+4. Optionally make the GitHub repo private: Settings → General → Danger Zone → Change visibility.
+5. When photos and hours arrive, update `homepage.yaml` and the images in `src/assets/`, then rebuild and deploy.
+6. Optional follow-ups: run `/impeccable audit` on the blog and legal pages; move to a branded sender domain on Resend; add real testimonials once you have consent.
