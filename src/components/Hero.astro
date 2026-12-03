@@ -1,7 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
-import { Image } from 'astro:assets';
 import Button from './starwind/button/Button.astro';
+import { globe, GLOBE_SIZE } from '../lib/heroGlobe';
 
 const sectionsData = await getEntry('sections', 'homepage');
 const globalData = await getEntry('global', 'site');
@@ -14,31 +14,91 @@ const { site } = globalData.data;
 const whatsappHref = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
 const secondaryHref = hero.secondaryCta.href === 'whatsapp' ? whatsappHref : hero.secondaryCta.href;
 const secondaryIsExternal = secondaryHref?.startsWith('http');
+
+// Globe paths are computed at build time; see src/lib/heroGlobe.ts.
+const G = GLOBE_SIZE;
+
+// Tide lines behind the globe: two slow sines per line, amplitude and opacity
+// rising toward the bottom like water nearing a shore.
+const W = 1600;
+const H = 900;
+const tides = Array.from({ length: 22 }, (_, i) => {
+  const base = 90 + i * 38;
+  const amp = 10 + i * 1.6;
+  const pts: string[] = [];
+  for (let x = -40; x <= W + 40; x += 20) {
+    const y = base + amp * Math.sin(x / 300 + i * 0.32) + amp * 0.35 * Math.sin(x / 110 + i * 0.9);
+    pts.push(`${x},${y.toFixed(1)}`);
+  }
+  return { d: `M${pts.join(' L')}`, opacity: (0.3 + (i / 21) * 0.4).toFixed(2) };
+});
 ---
 
-<section id="home" class="relative flex min-h-[88svh] items-center pt-20">
-  <!-- Background photo with a scrim that keeps the text column readable -->
-  <div class="absolute inset-0 z-0">
-    {hero.backgroundImage && (
-      <Image
-        src={hero.backgroundImage}
-        alt=""
-        class="h-full w-full object-cover"
-        widths={[640, 768, 1024, 1280, 1536]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-      />
-    )}
-    <div class="absolute inset-0 bg-primary-deep/80 md:bg-transparent md:bg-linear-to-r md:from-primary-deep/90 md:via-primary-deep/70 md:to-primary-deep/20"></div>
-  </div>
+<section id="home" class="relative isolate flex min-h-[88svh] items-center overflow-hidden bg-primary-deep pt-20">
+  <!-- Tide lines ("shores"), faded on the left so the text column stays calm -->
+  <svg
+    class="pointer-events-none absolute inset-0 -z-20 h-full w-full"
+    viewBox={`0 0 ${W} ${H}`}
+    preserveAspectRatio="xMaxYMid slice"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id="tide-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={W} y2="0">
+        <stop offset="0" stop-color="white" stop-opacity="0.15" />
+        <stop offset="0.45" stop-color="white" stop-opacity="0.4" />
+        <stop offset="0.85" stop-color="white" stop-opacity="1" />
+      </linearGradient>
+      <mask id="tide-mask" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+        <rect width={W} height={H} fill="url(#tide-fade)" />
+      </mask>
+    </defs>
+    <g mask="url(#tide-mask)" fill="none" stroke="currentColor" class="text-primary">
+      {tides.map((t) => (
+        <path d={t.d} stroke-width="1" stroke-opacity={t.opacity} vector-effect="non-scaling-stroke" />
+      ))}
+    </g>
+  </svg>
+
+  <!-- Globe centred on the Indian Ocean: routes from Africa and the Middle East converge on India -->
+  <svg
+    class="pointer-events-none absolute -right-56 -bottom-64 -z-10 aspect-square w-[34rem] opacity-60 md:-right-64 md:-bottom-80 md:w-[46rem] lg:top-[calc(50%+2.5rem)] lg:-right-12 lg:bottom-auto lg:w-[min(42rem,44vw)] xl:right-[max(1rem,calc((100vw-80rem)/2))] lg:-translate-y-1/2 lg:opacity-100"
+    viewBox={`0 0 ${G} ${G}`}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <radialGradient id="globe-shade" cx="0.36" cy="0.3" r="0.75">
+        <stop offset="0" stop-color="currentColor" stop-opacity="0.26" />
+        <stop offset="1" stop-color="currentColor" stop-opacity="0.04" />
+      </radialGradient>
+    </defs>
+    <path d={globe.sphere} class="fill-primary-deep" />
+    <g class="text-primary">
+      <path d={globe.sphere} fill="url(#globe-shade)" />
+      <path d={globe.graticule} fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="0.8" />
+      <path d={globe.land} fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-opacity="0.7" stroke-width="1" stroke-linejoin="round" />
+      <path d={globe.sphere} fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.25" />
+    </g>
+    <g class="hidden text-secondary lg:inline">
+      {globe.routes.map((d) => (
+        <path d={d} fill="none" stroke="currentColor" stroke-width="1.75" stroke-dasharray="2 7" stroke-linecap="round" stroke-opacity="0.85" />
+      ))}
+      {globe.origins.map((o) => (
+        <circle cx={o.x} cy={o.y} r="3.5" fill="currentColor" fill-opacity="0.8" />
+      ))}
+      <circle cx={globe.destination.x} cy={globe.destination.y} r="26" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.25" />
+      <circle cx={globe.destination.x} cy={globe.destination.y} r="14" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.25" />
+      <circle cx={globe.destination.x} cy={globe.destination.y} r="6" fill="currentColor" />
+    </g>
+  </svg>
 
   <div class="relative z-10 container mx-auto px-4 py-16">
     <div class="max-w-2xl">
-      <h1 class="mb-6 text-4xl leading-[1.1] font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
+      <h1 class="mb-6 text-4xl leading-[1.1] font-bold tracking-tight text-balance text-white sm:text-5xl md:text-6xl">
         {hero.title}
       </h1>
-      <p class="mb-8 max-w-[38rem] text-lg leading-relaxed text-white/90 md:text-xl">
+      <p class="mb-8 max-w-[38rem] text-lg leading-relaxed text-pretty text-white/90 md:text-xl">
         {hero.subtitle}
       </p>
 

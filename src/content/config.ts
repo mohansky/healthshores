@@ -48,7 +48,6 @@ const sections = defineCollection({
             href: z.string(),
           }),
           assurances: z.array(z.string()),
-          backgroundImage: image().optional(),
         })
         .optional(),
       about: z
