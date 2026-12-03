@@ -76,6 +76,10 @@
     --primary: oklch(0.52 0.075 193);
     --primary-foreground: oklch(0.99 0.002 247);
     --primary-deep: oklch(0.27 0.045 200);
+    /* Logo colours, used as-is for the mark, the hero gradient and the footer */
+    --brand-teal: #429492;
+    --brand-lime: #b3d236;
+    --brand-green: #3f7b17;
     --secondary: oklch(0.8137 0.1764 120.5);
     --secondary-foreground: oklch(0.22 0.04 130);
     --muted: oklch(0.96 0.004 247);

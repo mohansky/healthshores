@@ -1,0 +1,40 @@
+---
+import { getEntry } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Button from "@/components/starwind/button/Button.astro";
+
+const globalData = await getEntry("global", "site");
+if (!globalData) throw new Error("Global site data not found");
+const { site } = globalData.data;
+const whatsappHref = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
+---
+
+<Layout title={`Page not found | ${site.name}`} description="This page doesn't exist." noindex>
+  <main id="main" class="pt-20">
+    <section class="relative isolate overflow-hidden bg-primary-deep py-24 text-white md:py-32">
+      <div class="container mx-auto px-4">
+        <div class="max-w-2xl">
+          <h1 class="mb-5 text-4xl leading-[1.1] font-bold tracking-tight text-balance md:text-5xl">
+            We couldn't find that page
+          </h1>
+          <p class="mb-8 max-w-[38rem] text-lg leading-relaxed text-pretty text-white/90">
+            The link may be old or mistyped. You can go back to the homepage, read our guides, or send us your
+            question directly.
+          </p>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <Button href="/" variant="secondary" size="lg">Go to the homepage</Button>
+            <a
+              href="/blog/"
+              class="starwind-transition-colors inline-flex h-12 items-center justify-center rounded-md border border-white/70 px-8 text-lg font-medium whitespace-nowrap text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Read the guides
+            </a>
+          </div>
+          <p class="mt-8 text-white/90">
+            Or <a href="/#contact" class="font-medium underline decoration-white/40 underline-offset-4 hover:decoration-secondary">send an enquiry</a>{whatsappHref ? <> or <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="font-medium underline decoration-white/40 underline-offset-4 hover:decoration-secondary">message us on WhatsApp</a>.</> : "."}
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

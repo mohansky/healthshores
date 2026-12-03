@@ -14,8 +14,8 @@ const { title, description, updated } = Astro.props;
   <main id="main" class="pt-20">
     <section class="py-16 bg-muted">
       <div class="container mx-auto px-4">
-        <div class="max-w-3xl mx-auto">
-          <h1 class="text-4xl md:text-5xl font-bold text-foreground mb-4">{title}</h1>
+        <div class="legal-column mx-auto">
+          <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4">{title}</h1>
           <p class="text-muted-foreground">Last updated: {updated}</p>
         </div>
       </div>
@@ -23,7 +23,7 @@ const { title, description, updated } = Astro.props;
 
     <article class="py-12 pb-20">
       <div class="container mx-auto px-4">
-        <div class="legal-content max-w-3xl mx-auto">
+        <div class="legal-column legal-content mx-auto">
           <slot />
         </div>
       </div>
@@ -32,12 +32,18 @@ const { title, description, updated } = Astro.props;
 </Layout>
 
 <style is:global>
+  /* One column for header and body: 58ch of Work Sans at 17px is about 72 real characters per line */
+  .legal-column {
+    max-width: calc(58ch * 1.0625);
+  }
   .legal-content {
+    max-width: 58ch;
     color: var(--muted-foreground);
     font-size: 1.0625rem;
     line-height: 1.75;
   }
   .legal-content h2 {
+    scroll-margin-top: 6rem;
     color: var(--foreground);
     font-size: 1.5rem;
     font-weight: 700;
@@ -68,7 +74,19 @@ const { title, description, updated } = Astro.props;
   .legal-content a {
     color: var(--primary);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+  .legal-content a:hover {
+    text-decoration-color: var(--primary);
+  }
+  .legal-content nav h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.125rem;
+  }
+  .legal-content nav ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
   }
   .legal-content .callout {
     border: 1px solid color-mix(in oklab, var(--primary) 35%, transparent);

@@ -2,15 +2,12 @@
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import { getEntry } from "astro:content";
 import { Image, getImage } from "astro:assets";
-import Badge from "../../components/starwind/badge/Badge.astro"; 
-import Layout from "@/layouts/Layout.astro";  
+import Layout from "@/layouts/Layout.astro";
+import Button from "@/components/starwind/button/Button.astro";
 import { components } from "@/components/CustomUI";
 
 export async function getStaticPaths() {
-  const blogPosts = await getCollection("blog", ({ data }) => {
-    return data.draft !== true;
-  });
-
+  const blogPosts = await getCollection("blog", ({ data }) => data.draft !== true);
   return blogPosts.map((post) => ({
     params: { slug: post.id },
     props: { post },
@@ -28,6 +25,15 @@ const globalData = await getEntry("global", "site");
 if (!globalData) {
   throw new Error("Global site data not found");
 }
+const { site } = globalData.data;
+const whatsappHref = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
+
+// Two most recent other posts, for the end of the article
+const related = (await getCollection("blog", ({ data, id }) => data.draft !== true && id !== post.id))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 2);
+
+const formatDate = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 // Social share image: 1200x630 JPEG generated from the post's cover image
 const ogImage = post.data.image
@@ -36,7 +42,7 @@ const ogImage = post.data.image
 ---
 
 <Layout
-  title={`${post.data.title} | ${globalData.data.site.name}`}
+  title={`${post.data.title} | ${site.name}`}
   description={post.data.description}
   image={ogImage?.src}
   type="article"
@@ -45,115 +51,100 @@ const ogImage = post.data.image
   keywords={post.data.tags}
 >
   <main id="main" class="pt-20">
-    <!-- Hero -->
-    <section class="py-16 bg-muted">
-      <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto">
+    <!-- Title block, cover and body share one left edge; the body is capped at a readable measure -->
+    <div class="container mx-auto px-4">
+      <div class="mx-auto max-w-4xl">
+        <header class="pt-12 pb-8 md:pt-16">
           <a
             href="/blog/"
-            class="inline-flex items-center text-sm text-muted-foreground hover:text-primary mb-6 transition-colors"
-            title="Back to Blog"
-            >
-            <svg
-              class="w-4 h-4 mr-2"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M15 19l-7-7 7-7"></path>
+            class="mb-8 inline-flex items-center gap-2 rounded-sm text-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
             </svg>
-            Back to Blog
+            All guides
           </a>
 
-          <div class="flex flex-wrap gap-2 mb-4">
-            {
-              post.data.tags.map((tag) => (
-                <Badge variant="secondary" class="capitalize">{tag}</Badge>
-              ))
-            }
-          </div>
-
-          <h1 class="text-4xl md:text-5xl font-bold text-foreground mb-4">
+          <h1 class="mb-5 text-4xl leading-[1.1] font-bold tracking-tight text-balance text-foreground md:text-5xl">
             {post.data.title}
           </h1>
 
-          <div class="flex items-center gap-4 text-muted-foreground">
+          <p class="text-muted-foreground">
             <span>{post.data.author}</span>
-            <span>•</span>
-            <time datetime={post.data.pubDate.toISOString()}>
-              {
-                post.data.pubDate.toLocaleDateString("en-US", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })
-              }
-            </time>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Image -->
-    {
-      post.data.image && (
-        <section class="py-8">
-          <div class="container mx-auto px-4">
-            <div class="max-w-4xl mx-auto">
-              <div class="aspect-video overflow-hidden rounded-2xl shadow-2xl">
-                <Image
-                  src={post.data.image}
-                  alt={post.data.title}
-                  title={post.data.title}
-                  class="w-full h-full object-cover"
-                  widths={[800, 1200, 1600]}
-                  sizes="(max-width: 1024px) 100vw, 1024px"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-      )
-    }
-
-    <!-- Content -->
-    <article class="py-12 pb-20">
-      <div class="container mx-auto px-4">
-   
-        <div
-          class="max-w-3xl mx-auto prose prose-lg prose-slate
-                     prose-headings:text-foreground prose-p:text-muted-foreground
-                     prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-                     prose-strong:text-foreground prose-code:text-foreground
-                     prose-pre:bg-muted prose-pre:text-foreground
-                     prose-blockquote:border-primary prose-blockquote:text-muted-foreground
-                     prose-li:text-muted-foreground"
-        >
-          <Content  components={components}/>
-        </div>
-      </div>
-    </article>
-
-    <!-- Related Posts CTA -->
-    <section class="py-16 bg-muted">
-      <div class="container mx-auto px-4">
-        <div class="max-w-3xl mx-auto text-center">
-          <h2 class="text-3xl font-bold text-foreground mb-4">
-            Explore More Articles
-          </h2>
-          <p class="text-muted-foreground mb-8">
-            Discover more insights about medical tourism and healthcare
+            <span aria-hidden="true" class="mx-2">·</span>
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
           </p>
-          <a
-            href="/blog/"
-            class="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-medium"
-          >
-            View All Posts
-          </a>
+        </header>
+
+        {
+          post.data.image && (
+            <div class="aspect-video overflow-hidden rounded-2xl">
+              <Image
+                src={post.data.image}
+                alt=""
+                class="h-full w-full object-cover"
+                widths={[800, 1200, 1600]}
+                sizes="(max-width: 1024px) 100vw, 896px"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+          )
+        }
+
+        <article class="max-w-[58ch] pt-12 pb-20 text-lg">
+          <Content components={components} />
+        </article>
+      </div>
+    </div>
+
+    <!-- Next step: an enquiry, then more reading -->
+    <section class="bg-primary-deep py-16 text-white md:py-20">
+      <div class="container mx-auto px-4">
+        <div class="mx-auto max-w-4xl">
+          <h2 class="mb-4 text-3xl font-bold tracking-tight text-balance md:text-4xl">Planning treatment in India?</h2>
+          <p class="mb-8 max-w-[38rem] text-lg leading-relaxed text-pretty text-white/90">
+            Tell us about the patient's condition and we'll reply within 24 hours. Our help is free for patients, and
+            you pay the hospital directly.
+          </p>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <Button href="/#contact" variant="secondary" size="lg">Send a free enquiry</Button>
+            {
+              whatsappHref && (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="starwind-transition-colors inline-flex h-12 items-center justify-center gap-2 rounded-md border border-white/70 px-8 text-lg font-medium whitespace-nowrap text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  Chat on WhatsApp
+                </a>
+              )
+            }
+          </div>
+
+          {
+            related.length > 0 && (
+              <div class="mt-14 border-t border-white/15 pt-10">
+                <h2 class="mb-6 text-xl font-semibold">More guides</h2>
+                <ul class="grid gap-6 md:grid-cols-2">
+                  {related.map((r) => (
+                    <li>
+                      <a
+                        href={`/blog/${r.id}/`}
+                        class="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                      >
+                        <span class="block text-lg font-semibold text-pretty underline decoration-white/30 underline-offset-4 group-hover:decoration-secondary">
+                          {r.data.title}
+                        </span>
+                        <span class="mt-2 block text-white/75">{r.data.description}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
         </div>
       </div>
     </section>

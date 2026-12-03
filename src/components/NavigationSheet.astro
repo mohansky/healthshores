@@ -7,7 +7,7 @@ import SheetContent from "./starwind/sheet/SheetContent.astro";
 import SheetHeader from "./starwind/sheet/SheetHeader.astro";
 import SheetTitle from "./starwind/sheet/SheetTitle.astro";
 import SheetDescription from "./starwind/sheet/SheetDescription.astro";
-import IconHSLogo from "./icons/IconHSLogo.astro";
+import IconHSLogoOnly from "./icons/IconHSLogoOnly.astro";
 
 const globalData = await getEntry("global", "site");
 if (!globalData) {
@@ -24,9 +24,9 @@ type NavItem = {
 <header class="fixed top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-sm">
   <div class="container mx-auto px-4">
     <div class="flex h-20 items-center justify-between gap-6">
-      <a href="/" class="flex items-center">
-        <IconHSLogo class="h-20 w-20" />
-        <span class="sr-only">{site.name} home</span>
+      <a href="/" class="flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+        <IconHSLogoOnly class="size-11" primaryColor="var(--brand-teal)" secondaryColor="var(--brand-lime)" />
+        <span class="text-xl font-bold tracking-tight text-foreground">{site.name}</span>
       </a>
 
       <nav aria-label="Main" class="hidden items-center gap-8 md:flex">

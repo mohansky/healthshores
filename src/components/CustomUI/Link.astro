@@ -6,6 +6,4 @@ interface Props {
 const { href } = Astro.props;
 ---
 
-<a href={href} class="text-primary hover:underline font-medium transition-colors">
-  <slot />
-</a>
+<a href={href} class="font-medium text-primary underline decoration-primary/40 decoration-1 underline-offset-[3px] transition-colors hover:decoration-primary"><slot /></a>

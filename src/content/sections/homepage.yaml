@@ -20,8 +20,8 @@ about:
   description:
     - "HealthShores is a medical tourism facilitator based in Bengaluru, India. We help patients and their families from abroad find a hospital and specialist in India that suit their condition and budget."
     - "Then we coordinate everything around the treatment, from your first message to your follow-up at home, so you and your family can focus on getting well."
-  image: "../../assets/about-image.jpg"
-  imageAlt: "A doctor explaining a diagram on a tablet to a couple during a consultation"
+  # Decorative abstract panel (no alt text) until real team photos are available
+  image: "../../assets/about-journey.jpg"
   features:
   - title: Free for patients
     description: We never charge patients for our services. You pay the hospital directly, so you always know what you are paying for.

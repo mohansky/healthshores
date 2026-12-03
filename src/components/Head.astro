@@ -153,6 +153,10 @@ const schemaOrg = {
   <meta name="twitter:site" content={`@${new URL(globalData.data.social.twitter).pathname.split("/").pop()}`} />
 )}
 
+<!-- Preload the Latin subsets of the self-hosted fonts so the hero heading doesn't reflow -->
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+
 <!-- Additional Meta Tags -->
 <meta name="theme-color" content="#429492" />
 <meta name="apple-mobile-web-app-capable" content="yes" />

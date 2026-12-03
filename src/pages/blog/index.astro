@@ -2,10 +2,8 @@
 import { getCollection } from "astro:content";
 import { getEntry } from "astro:content";
 import { Image } from "astro:assets";
-import Badge from "../../components/starwind/badge/Badge.astro";
 import Card from "../../components/starwind/card/Card.astro";
 import CardHeader from "../../components/starwind/card/CardHeader.astro";
-import CardTitle from "../../components/starwind/card/CardTitle.astro";
 import CardDescription from "../../components/starwind/card/CardDescription.astro";
 import CardContent from "../../components/starwind/card/CardContent.astro"; 
 import Layout from "@/layouts/Layout.astro";
@@ -33,12 +31,12 @@ const sortedPosts = allPosts.sort(
     <section class="py-16 bg-muted">
       <div class="container mx-auto px-4">
         <div class="max-w-3xl mx-auto text-center">
-          <h1 class="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Latest Articles & Insights
+          <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-balance text-foreground mb-4">
+            Guides for patients travelling to India
           </h1>
-          <p class="text-lg text-muted-foreground">
-            Expert advice, medical tourism tips, and success stories from our
-            patients
+          <p class="text-lg text-muted-foreground text-pretty">
+            Practical guides on choosing a hospital, getting a medical visa, what treatment costs and what to
+            expect when you travel for care.
           </p>
         </div>
       </div>
@@ -50,41 +48,33 @@ const sortedPosts = allPosts.sort(
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {
             sortedPosts.map((post) => (
-              <a href={`/blog/${post.id}/`} class="block group" title={post.data.title}>
+              <a href={`/blog/${post.id}/`} class="block group rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
                 <Card class="h-full hover:border-primary transition-all hover:shadow-xl">
                   {post.data.image && (
                     <div class="aspect-video overflow-hidden rounded-t-lg">
                       <Image
                         src={post.data.image}
-                        alt={post.data.title}
+                        alt=""
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         widths={[400, 600, 800]}
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        title={post.data.title}
                       />
                     </div>
                   )}
                   <CardHeader>
-                    <div class="flex items-center gap-2 mb-2">
-                      {post.data.tags.slice(0, 2).map((tag) => (
-                        <Badge variant="secondary" class="text-xs">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                    <CardTitle class="group-hover:text-primary transition-colors">
+                    <h2 class="text-xl leading-snug font-semibold text-pretty text-foreground transition-colors group-hover:text-primary">
                       {post.data.title}
-                    </CardTitle>
+                    </h2>
                     <CardDescription>{post.data.description}</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <div class="flex items-center justify-between text-sm text-muted-foreground">
                       <span>{post.data.author}</span>
                       <time datetime={post.data.pubDate.toISOString()}>
-                        {post.data.pubDate.toLocaleDateString("en-US", {
-                          year: "numeric",
-                          month: "short",
+                        {post.data.pubDate.toLocaleDateString("en-GB", {
                           day: "numeric",
+                          month: "short",
+                          year: "numeric",
                         })}
                       </time>
                     </div>
@@ -99,7 +89,7 @@ const sortedPosts = allPosts.sort(
           sortedPosts.length === 0 && (
             <div class="text-center py-12">
               <p class="text-lg text-muted-foreground">
-                No blog posts available yet. Check back soon!
+                No guides published yet.
               </p>
             </div>
           )
