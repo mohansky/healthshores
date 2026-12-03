@@ -67,6 +67,7 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
 - **GTM stays**, because Google Ads is planned. Cloudflare Web Analytics may be added alongside it.
 - **Claims:** no unverified ones (patient counts, ratings, partner hospitals, accreditations) until there is real evidence. The FAQ uses confirmed facts only.
 - **Testimonials and social links** stay hidden until real ones exist.
+- **Blog images:** keep the original cover photos (chosen 3 December 2026 over the abstract covers). The hero and About section stay abstract.
 - **Design rules** follow Impeccable's craft floor:
   - no eyebrow/kicker labels above headings;
   - no side-stripe borders;
@@ -88,4 +89,4 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
 3. Submit the sitemap in Search Console.
 4. Optionally make the GitHub repo private: Settings → General → Danger Zone → Change visibility.
 5. When photos and hours arrive, update `homepage.yaml` and the images in `src/assets/`, then rebuild and deploy. After deleting or renaming an image that content YAML points to, clear the stale cache with `rm -rf .astro node_modules/.astro` before `pnpm dev`.
-6. Optional follow-ups: re-run `/impeccable audit` after future changes; move to a branded sender domain on Resend; add real testimonials once you have consent.
+6. Optional follow-ups: replace or crop the medical-cost-comparison cover photo, which shows a bar chart with made-up percentages (its abstract version can be drawn with `scripts/make-covers.mjs`); re-run `/impeccable audit` after future changes; move to a branded sender domain on Resend; add real testimonials once you have consent.
