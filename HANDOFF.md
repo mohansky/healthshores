@@ -17,6 +17,7 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
 
 - Astro 5 static site with `@astrojs/cloudflare`, deployed as a Worker with an assets binding. Only `/api/contact` runs on demand.
 - Content lives in `src/content/global/site.yaml` (site info, nav, contact) and `src/content/sections/homepage.yaml` (all homepage copy, plus the hidden testimonials). The schema is in `src/content/config.ts`.
+- Hero background: no photo. `src/components/Hero.astro` draws tide lines in its frontmatter, and `src/lib/heroGlobe.ts` draws an orthographic globe (centred on the Indian Ocean) with dotted routes from Lagos, Nairobi, Addis Ababa, Dar es Salaam, Riyadh, Muscat and Baghdad to Bengaluru. Both are computed at build time from `world-atlas` data with `d3-geo` and `topojson-client` (devDependencies), so the page ships plain SVG and no map JavaScript. To change the cities, destination or globe angle, edit the lists at the top of `heroGlobe.ts`. The routes show only from 1024px up; smaller screens get the waves plus a faint partial globe.
 - Styling uses Tailwind 4 and Starwind; the tokens are in `src/styles/starwind.css`. Fonts are self-hosted variable Manrope (headings) and Work Sans (body).
 - Contact form flow: `src/components/Contact.astro` posts to `src/pages/api/contact.ts`, which runs:
   1. zod validation;
@@ -40,6 +41,7 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
 - Placeholder testimonials and social links are hidden. Blog post dates are spread out.
 - Repo renamed to `mohansky/healthshores`; the tsconfig `baseUrl` warning is fixed.
 - Removed the unverified "Post-Treatment Cost Guarantee" claim from the medical-cost-comparison blog post. It is deployed.
+- Hero: the AI-generated family photo (720×480, blurry when stretched) is replaced by the globe and tide lines described above. `hero.jpg` and the `backgroundImage` content field are removed. It is deployed.
 - All commits are pushed to `origin/main`, and the live site matches `main`.
 - Homepage redesign after the `/impeccable critique` (scored 22/40; all 41 findings addressed, except the two items under "Needs input"):
   - copy rewritten for patients from Africa and the Middle East;
@@ -70,7 +72,7 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
 
 ## Needs input from the owner
 
-1. **Real team and office photos** to replace the stock images (critique finding F27).
+1. **Real team and office photos** to replace the remaining stock images, such as the About image (critique finding F27). The hero no longer needs a photo, but one could go back there if a good real one turns up.
 2. **Reply hours and timezone**, e.g. "Mon–Sat, 9am–7pm IST", to back up "reply within 24 hours" (F36).
 3. **Rotate the Resend API key** if not already done. The old key was public in git history from October 2025.
 4. **Rotate the Turnstile secret** if this chat log is ever shared, since the secret was pasted in it.
@@ -81,5 +83,5 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
 2. Enable Cloudflare Web Analytics: Dashboard → Analytics & Logs → Web Analytics → add site, automatic setup.
 3. Submit the sitemap in Search Console.
 4. Optionally make the GitHub repo private: Settings → General → Danger Zone → Change visibility.
-5. When photos and hours arrive, update `homepage.yaml` and the images in `src/assets/`, then rebuild and deploy.
+5. When photos and hours arrive, update `homepage.yaml` and the images in `src/assets/`, then rebuild and deploy. After deleting or renaming an image that content YAML points to, clear the stale cache with `rm -rf .astro node_modules/.astro` before `pnpm dev`.
 6. Optional follow-ups: run `/impeccable audit` on the blog and legal pages; move to a branded sender domain on Resend; add real testimonials once you have consent.
