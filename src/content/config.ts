@@ -37,6 +37,7 @@ const sections = defineCollection({
     z.object({
       hero: z
         .object({
+          tagline: z.string().optional(),
           title: z.string(),
           subtitle: z.string(),
           primaryCta: z.object({

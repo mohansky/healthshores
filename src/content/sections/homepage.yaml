@@ -2,6 +2,7 @@
 # Copy rule (PRODUCT.md): only claims HealthShores can stand behind. No accreditations,
 # patient numbers, hospital names, ratings or testimonials until real ones exist.
 hero:
+  tagline: "Care without borders."
   title: "Treatment in India, arranged for you and your family"
   subtitle: "We help patients from Africa and the Middle East find the right hospital and specialist in India, then take care of the visa, travel, stay and follow-up."
   primaryCta:
