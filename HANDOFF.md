@@ -1,6 +1,6 @@
 # Handoff — HealthShores site
 
-Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redirects via a second custom domain; also https://healthshores.mohansky.workers.dev).
+Last updated: 22 December 2026. Live at https://www.healthshores.com (apex redirects via a second custom domain; also https://healthshores.mohansky.workers.dev).
 
 ## Picking this up on another machine
 
@@ -20,7 +20,7 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
 - Hero background: no photo. `src/components/Hero.astro` has a moving gradient (four blurred blobs in the logo colours, CSS transform animation, still under reduced motion, with a dark scrim behind the text), and `src/lib/heroGlobe.ts` draws an orthographic globe (centred on the Indian Ocean) with dotted routes from 21 cities (Africa, the Gulf and the Middle East, plus Dhaka, Kathmandu, Yangon and Bangkok to the east) to Bengaluru. The dashes flow towards India in CSS. The globe is first drawn at build time from `world-atlas` data with `d3-geo` and `topojson-client` (devDependencies), so the page shows plain SVG straight away. On screens 1024px and wider, a 1.2 KB script waits until the page is idle, then loads the globe module (about 31 KB gzipped) and sways the globe 7° either side over 36 seconds, at 30fps, pausing when the hero is off screen. Reduced motion and smaller screens get no script work and still lines. Sway amount and speed are `AMPLITUDE` and `PERIOD` in the `<script>` of `Hero.astro`. To change the cities, destination or globe angle, edit the lists at the top of `heroGlobe.ts`. The routes show only from 1024px up; smaller screens get the gradient plus a faint partial globe. Gradient speed and colour strength are set in the `<style>` block of `Hero.astro`.
 - Styling uses Tailwind 4 and Starwind; the tokens are in `src/styles/starwind.css`, including `--brand-teal`, `--brand-lime` and `--brand-green` (the logo colours, used by the header and footer logo and the hero gradient). Fonts are self-hosted variable Manrope (headings) and Work Sans (body).
 - Dark mode follows the visitor's system setting; there is no toggle, by choice. The dark colours are in the `@media (prefers-color-scheme: dark)` block of `starwind.css`, and `dark:` utilities use the same media query. The footer gets its own override there (deep teal in dark mode). The hero, CTA bands and 404 page are dark in both modes. To preview, switch your OS to dark or use DevTools > Rendering > prefers-color-scheme.
-- The hero has the logo symbol as a 7% watermark, centred on the top-left corner of the text block.
+- The hero has the logo symbol as a 7% watermark, centred on the top-left corner of the text block (which starts at the tagline).
 - Contact form flow: `src/components/Contact.astro` posts to `src/pages/api/contact.ts`, which runs:
   1. zod validation;
   2. a honeypot check (`company` field);
@@ -53,7 +53,8 @@ Last updated: 3 December 2026. Live at https://www.healthshores.com (apex redire
   - the hero globe has 21 routes, dashes that flow towards India, and a gentle sway on wide screens;
   - the logo symbol sits as a faint watermark behind the hero text;
   - dark mode follows the system setting.
-- All commits are pushed to `origin/main`, and the live site matches `main` (Worker version `15fbd3d9`).
+- 22 December 2026: the hero has the tagline "Care without borders." in lime above the headline. It is `hero.tagline` in `homepage.yaml` (optional; delete the line to remove it). It is deployed.
+- All commits are pushed to `origin/main`, and the live site matches `main` (Worker version `c5b264dc`).
 - Homepage redesign after the `/impeccable critique` (scored 22/40; all 41 findings addressed, except the two items under "Needs input"):
   - copy rewritten for patients from Africa and the Middle East;
   - lime primary CTA plus a WhatsApp CTA;
