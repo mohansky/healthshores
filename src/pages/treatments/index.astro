@@ -12,7 +12,11 @@ const treatments = await getCollection('treatments');
 
 <Layout
   title={`Treatments we help with in India | ${site.name}`}
-  description="Treatments HealthShores arranges at hospitals in India, from joint replacement and heart surgery to cancer care, transplants and fertility treatment, with the reports to send for each."
+  description="Treatments we arrange at hospitals in India, from joint replacement and heart surgery to cancer care and transplants, with the reports to send for each."
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Treatments', path: '/treatments/' },
+  ]}
 >
   <main id="main" class="pt-20">
     <section class="bg-muted py-16 md:py-20">

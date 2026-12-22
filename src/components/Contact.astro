@@ -1,5 +1,5 @@
 ---
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Button from './starwind/button/Button.astro';
 import Input from './starwind/input/Input.astro';
 import Label from './starwind/label/Label.astro';
@@ -15,6 +15,9 @@ const { site } = globalData.data;
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 const telHref = `tel:${site.phone.replace(/\s/g, '')}`;
 const whatsappHref = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
+
+// Treatment names by id, so a link like /?treatment=heart#contact can start the message for the visitor
+const treatmentNames = Object.fromEntries((await getCollection('treatments')).map((t) => [t.id, t.data.name]));
 
 const fieldHint = 'text-sm text-muted-foreground';
 const fieldError = 'hidden text-sm font-medium text-error';
@@ -139,6 +142,7 @@ const fieldError = 'hidden text-sm font-medium text-error';
             data-phone={site.phone}
             data-whatsapp={whatsappHref ?? ''}
             data-turnstile={turnstileSiteKey ? 'on' : 'off'}
+            data-treatments={JSON.stringify(treatmentNames)}
           >
             <div>
               <h3 class="text-2xl font-bold text-foreground">Send an enquiry</h3>
@@ -226,6 +230,22 @@ const fieldError = 'hidden text-sm font-medium text-error';
   const againButton = document.getElementById('enquiry-again');
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // Arriving from a treatment page (/?treatment=<id>#contact): start the message with the
+  // treatment's name, then tidy the address so a reload or share doesn't repeat it.
+  const prefillTreatment = () => {
+    const params = new URLSearchParams(location.search);
+    const id = params.get('treatment');
+    if (!form || !id) return;
+    const names: Record<string, string> = JSON.parse(form.dataset.treatments || '{}');
+    const name = names[id];
+    const message = form.querySelector<HTMLTextAreaElement>('#message');
+    if (name && message && !message.value.trim()) message.value = `Treatment: ${name}\n\n`;
+    params.delete('treatment');
+    const query = params.toString();
+    history.replaceState(history.state, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
+  };
+  prefillTreatment();
 
   const clearFieldErrors = () => {
     form?.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => {

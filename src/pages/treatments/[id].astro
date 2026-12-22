@@ -33,9 +33,16 @@ const steps = [
 ];
 
 const check = 'M5 13l4 4L19 7';
+// The enquiry form reads ?treatment= and starts the message with this treatment's name
+const enquiryHref = `/?treatment=${treatment.id}#contact`;
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Treatments', path: '/treatments/' },
+  { name: t.name, path: `/treatments/${treatment.id}/` },
+];
 ---
 
-<Layout title={`${t.name} in India | ${site.name}`} description={`${t.intro} Free for patients.`}>
+<Layout title={`${t.name} in India | ${site.name}`} description={t.description} breadcrumbs={breadcrumbs}>
   <main id="main" class="pt-20">
     <section class="bg-muted py-14 md:py-20">
       <div class="container mx-auto px-4">
@@ -53,7 +60,7 @@ const check = 'M5 13l4 4L19 7';
         </h1>
         <p class="mb-8 max-w-2xl text-lg text-pretty text-muted-foreground">{t.intro}</p>
         <div class="flex flex-col gap-3 sm:flex-row">
-          <Button href="/#contact" variant="primary" size="lg">Send reports for a free opinion</Button>
+          <Button href={enquiryHref} variant="primary" size="lg">Send reports for a free opinion</Button>
           {
             whatsappHref && (
               <Button href={whatsappHref} variant="outline" size="lg" target="_blank" rel="noopener noreferrer">
@@ -101,7 +108,7 @@ const check = 'M5 13l4 4L19 7';
       {
         t.note && (
           <div class="container mx-auto mt-12 px-4">
-            <p class="max-w-3xl rounded-xl border border-primary/30 bg-primary/5 p-6 text-foreground">{t.note}</p>
+            <p class="max-w-[calc(65ch+3rem)] rounded-xl border border-primary/30 bg-primary/5 p-6 text-foreground">{t.note}</p>
           </div>
         )
       }
@@ -143,7 +150,7 @@ const check = 'M5 13l4 4L19 7';
           hospital directly.
         </p>
         <div class="flex flex-col gap-3 sm:flex-row">
-          <Button href="/#contact" variant="secondary" size="lg">Send a free enquiry</Button>
+          <Button href={enquiryHref} variant="secondary" size="lg">Send a free enquiry</Button>
           {
             whatsappHref && (
               <a

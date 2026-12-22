@@ -13,6 +13,8 @@ interface Props {
   keywords?: string[];
   canonical?: string;
   noindex?: boolean;
+  /** Trail from Home to this page, emitted as BreadcrumbList structured data */
+  breadcrumbs?: { name: string; path: string }[];
 }
 
 const globalData = await getEntry("global", "site");
@@ -39,6 +41,7 @@ const {
   ],
   canonical,
   noindex = false,
+  breadcrumbs,
 } = Astro.props;
 
 // Get current URL
@@ -112,6 +115,19 @@ const schemaOrg = {
         },
       }),
     },
+    ...(breadcrumbs && breadcrumbs.length > 1
+      ? [
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: breadcrumbs.map((b, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: b.name,
+              item: new URL(b.path, siteUrl).href,
+            })),
+          },
+        ]
+      : []),
   ],
 };
 ---

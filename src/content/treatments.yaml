@@ -1,9 +1,10 @@
 # Treatments shown on the homepage, /treatments/ and one page each at /treatments/<id>/.
-# Order here is the order on the site. Copy rule: only what HealthShores can arrange and stand
+# Order here is the order on the site. `description` is the search snippet: keep it to 155 characters. Copy rule: only what HealthShores can arrange and stand
 # behind. No success rates, prices, stay lengths or named doctors unless a hospital confirms them.
 # Have a clinician review medical wording before adding new entries.
 
 - id: bone-and-joint
+  description: "Knee and hip replacement, arthroscopy and fracture care at hospitals in India. Free specialist opinion; we arrange the visa, travel and stay."
   name: Bone and joint surgery
   short: Joint replacement, arthroscopy and fracture care
   intro: We help you find an orthopaedic surgeon and hospital in India for joint replacement, sports injuries and fracture care, then arrange the visa, travel and stay.
@@ -20,6 +21,7 @@
     - A list of your current medicines and other health conditions, such as diabetes or heart problems
 
 - id: spine
+  description: "Disc surgery, decompression and spinal fusion at hospitals in India. Free specialist opinion; we arrange the visa, travel and stay."
   name: Spine surgery
   short: Disc, decompression and spinal fusion surgery
   intro: We help you find a spine surgeon and hospital in India for back and neck problems, from slipped discs to spinal deformity, then arrange the visa, travel and stay.
@@ -37,6 +39,7 @@
     - Your doctor's notes or diagnosis
 
 - id: heart
+  description: "Angioplasty, bypass, valve surgery and heart rhythm care in India. Free specialist opinion; we arrange the visa, travel and stay."
   name: Heart care
   short: Angioplasty, bypass, valve surgery and heart rhythm care
   intro: We help you find a cardiologist or heart surgeon and hospital in India for tests, procedures and surgery, then arrange the visa, travel and stay.
@@ -54,6 +57,7 @@
     - Recent blood tests and a list of your current medicines
 
 - id: cancer
+  description: "Cancer surgery, chemotherapy, radiation and second opinions in India. Free specialist opinion; we arrange the visa, travel and stay."
   name: Cancer treatment
   short: Surgery, chemotherapy, radiation and second opinions
   intro: We help you get a specialist's opinion on a cancer diagnosis and find a hospital in India for treatment, then arrange the visa, travel and stay for the whole course of care.
@@ -71,6 +75,7 @@
     - Recent blood tests
 
 - id: brain-and-nerves
+  description: "Neurosurgery and neurology in India, from brain tumours to epilepsy. Free specialist opinion; we arrange the visa, travel and stay."
   name: Brain and nerve care
   short: Neurosurgery and neurology
   intro: We help you find a neurologist or neurosurgeon and hospital in India for conditions of the brain, spine and nerves, then arrange the visa, travel and stay.
@@ -88,6 +93,7 @@
     - A list of your current medicines
 
 - id: transplants
+  description: "Kidney, liver and bone marrow transplants in India, with help through the approvals. We arrange the visa, travel and stay for patient and donor."
   name: Organ transplants
   short: Kidney, liver and bone marrow transplants
   intro: We help you find a transplant team and hospital in India, guide you through the approvals a transplant needs, then arrange the visa, travel and stay for the patient and donor.
@@ -105,6 +111,7 @@
   note: Living-donor transplants in India need approval from an authorisation committee before surgery. For international patients the donor should be a close relative, and your country's embassy must confirm the relationship. We help you prepare the documents.
 
 - id: fertility
+  description: "Fertility tests, IUI and IVF at clinics in India. Free specialist opinion; we arrange the visa, travel and stay for couples."
   name: Fertility treatment
   short: Fertility tests, IUI and IVF
   intro: We help couples find a fertility specialist and clinic in India for tests and treatment, then arrange the visa, travel and stay.
@@ -122,6 +129,7 @@
   note: Fertility treatment in India is regulated by law, which sets out who can receive which treatment. The clinic will explain what applies to you. Commercial surrogacy is not permitted in India and is not available to international patients.
 
 - id: weight-loss-surgery
+  description: "Gastric sleeve and gastric bypass surgery in India, with dietitian support. Free specialist opinion; we arrange the visa, travel and stay."
   name: Weight-loss surgery
   short: Gastric sleeve, gastric bypass and related surgery
   intro: We help you find a bariatric surgeon and hospital in India for weight-loss surgery, with support from dietitians before and after, then arrange the visa, travel and stay.
@@ -139,6 +147,7 @@
     - Details of any earlier weight-loss surgery
 
 - id: eye
+  description: "Cataract, LASIK, retina and cornea treatment in India. Free specialist opinion; we arrange the visa, travel and stay."
   name: Eye care
   short: Cataract, LASIK, retina and cornea treatment
   intro: We help you find an eye specialist and hospital in India for surgery and treatment, then arrange the visa, travel and stay.
@@ -155,6 +164,7 @@
     - Your eye doctor's notes or diagnosis
 
 - id: dental
+  description: "Dental implants, crowns, root canals and full-mouth care in India. Free opinion on your treatment plan; we arrange the visa, travel and stay."
   name: Dental treatment
   short: Implants, crowns, root canals and full-mouth care
   intro: We help you find a dentist in India for implants, restorations and cosmetic work, then arrange the visa, travel and stay.
@@ -171,6 +181,7 @@
     - Clear photos of your teeth, which help with a first estimate
 
 - id: ear-nose-and-throat
+  description: "Cochlear implants, sinus, tonsil and voice treatment in India. Free specialist opinion; we arrange the visa, travel and stay."
   name: Ear, nose and throat
   short: Hearing, sinus, tonsil and voice treatment
   intro: We help you find an ENT specialist and hospital in India for hearing, sinus, throat and voice problems, then arrange the visa, travel and stay.
@@ -187,6 +198,7 @@
     - Your ENT doctor's notes or diagnosis
 
 - id: cosmetic-and-reconstructive
+  description: "Reconstructive and cosmetic surgery in India, from cleft repair to rhinoplasty. Free specialist opinion; we arrange the visa, travel and stay."
   name: Cosmetic and reconstructive surgery
   short: Plastic, reconstructive and aesthetic surgery
   intro: We help you find a plastic surgeon and hospital in India for reconstructive and cosmetic surgery, then arrange the visa, travel and stay.
@@ -203,6 +215,7 @@
     - Details of any earlier surgery on the same area
 
 - id: childrens-care
+  description: "Surgery and specialist care for children in India. Free specialist opinion; we arrange the visa, travel and stay for the child and parents."
   name: Children's treatment
   short: Surgery and specialist care for children
   intro: We help families find a paediatric specialist and hospital in India for their child, and arrange the visa, travel and stay for the child and parents.
@@ -220,6 +233,7 @@
     - Vaccination record
 
 - id: general-surgery
+  description: "Keyhole surgery for hernia, gallbladder and thyroid in India. Free specialist opinion; we arrange the visa, travel and stay."
   name: General and keyhole surgery
   short: Hernia, gallbladder, thyroid and digestive surgery
   intro: We help you find a surgeon and hospital in India for general and laparoscopic (keyhole) surgery, then arrange the visa, travel and stay.
@@ -236,6 +250,7 @@
     - Your doctor's notes or diagnosis
 
 - id: kidney-and-urology
+  description: "Kidney stone, prostate and bladder treatment in India. Free specialist opinion; we arrange the visa, travel and stay."
   name: Kidney and urology
   short: Kidney stones, prostate and bladder treatment
   intro: We help you find a urologist or kidney specialist and hospital in India, then arrange the visa, travel and stay.
@@ -252,6 +267,7 @@
     - Your urologist's notes or diagnosis
 
 - id: womens-health
+  description: "Gynaecology and women's surgery in India, including fibroids and endometriosis. Free specialist opinion; we arrange the visa, travel and stay."
   name: Women's health
   short: Gynaecology and women's surgery
   intro: We help you find a gynaecologist and hospital in India for women's health conditions and surgery, then arrange the visa, travel and stay.
@@ -269,6 +285,7 @@
     - Your gynaecologist's notes or diagnosis
 
 - id: health-checkups
+  description: "Full-body health check-ups and screening at hospitals in India, on their own or alongside a family member's treatment. Free for patients."
   name: Health check-ups
   short: Full-body check-ups and screening
   intro: We arrange health check-ups at hospitals in India, on their own or alongside a family member's treatment, with the results explained by a doctor.

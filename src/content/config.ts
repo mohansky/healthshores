@@ -175,6 +175,8 @@ const treatments = defineCollection({
   loader: file("src/content/treatments.yaml"),
   schema: z.object({
     name: z.string(),
+    // Search-result description; at most 155 characters so it isn't cut off
+    description: z.string().max(155),
     short: z.string(),
     intro: z.string(),
     procedures: z.array(z.string()),

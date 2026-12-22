@@ -15,6 +15,10 @@ if (!globalData) {
 }
 const { navigation, site } = globalData.data;
 
+// Page links (not homepage #anchors) are marked current on their own pages and below them,
+// e.g. Treatments on /treatments/heart/. Anchors get aria-current from the scroll-spy instead.
+const isCurrentPage = (href: string) => !href.includes('#') && href !== '/' && Astro.url.pathname.startsWith(href);
+
 type NavItem = {
   label: string;
   href: string;
@@ -35,7 +39,8 @@ type NavItem = {
             <a
               href={item.href}
               data-nav-link
-              class="font-medium text-foreground/80 transition-colors hover:text-primary aria-[current=true]:text-primary"
+              aria-current={isCurrentPage(item.href) ? 'page' : undefined}
+              class="font-medium text-foreground/80 transition-colors hover:text-primary aria-[current=page]:text-primary aria-[current=true]:text-primary"
             >
               {item.label}
             </a>
@@ -63,7 +68,8 @@ type NavItem = {
                 navigation.map((item: NavItem) => (
                   <a
                     href={item.href}
-                    class="sheet-nav-link py-2 text-lg font-medium text-foreground transition-colors hover:text-primary"
+                    aria-current={isCurrentPage(item.href) ? 'page' : undefined}
+                    class="sheet-nav-link py-2 text-lg font-medium text-foreground transition-colors hover:text-primary aria-[current=page]:text-primary"
                   >
                     {item.label}
                   </a>
@@ -110,7 +116,7 @@ type NavItem = {
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          links.forEach((l) => l.removeAttribute('aria-current'));
+          byId.forEach((l) => l.removeAttribute('aria-current'));
           byId.get(entry.target.id)?.setAttribute('aria-current', 'true');
         });
       },

@@ -16,6 +16,7 @@ interface Props {
   keywords?: string[];
   canonical?: string;
   noindex?: boolean;
+  breadcrumbs?: { name: string; path: string }[];
 }
 
 const props = Astro.props;
