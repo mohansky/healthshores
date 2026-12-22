@@ -1,4 +1,4 @@
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { defineCollection, z } from "astro:content";
 
 const globalData = defineCollection({
@@ -12,6 +12,7 @@ const globalData = defineCollection({
       phone: z.string(),
       whatsapp: z.string().optional(),
       address: z.string().optional(),
+      mapUrl: z.string().url().optional(),
     }),
     navigation: z.array(
       z.object({
@@ -61,6 +62,27 @@ const sections = defineCollection({
             z.object({
               title: z.string(),
               description: z.string(),
+            })
+          ),
+        })
+        .optional(),
+      treatments: z
+        .object({
+          title: z.string(),
+          lead: z.string(),
+          more: z.string(),
+        })
+        .optional(),
+      hospitals: z
+        .object({
+          title: z.string(),
+          lead: z.string(),
+          note: z.string(),
+          items: z.array(
+            z.object({
+              name: z.string(),
+              // Official logo file in src/assets/hospitals/, used once the owner supplies it
+              logo: image().optional(),
             })
           ),
         })
@@ -149,7 +171,20 @@ const blog = defineCollection({
     }),
 });
 
+const treatments = defineCollection({
+  loader: file("src/content/treatments.yaml"),
+  schema: z.object({
+    name: z.string(),
+    short: z.string(),
+    intro: z.string(),
+    procedures: z.array(z.string()),
+    reports: z.array(z.string()),
+    note: z.string().optional(),
+  }),
+});
+
 export const collections = {
+  treatments: treatments,
   global: globalData,
   sections: sections,
   blog: blog,

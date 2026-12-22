@@ -1,0 +1,46 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import TreatmentList from '@/components/TreatmentList.astro';
+import Hospitals from '@/components/Hospitals.astro';
+
+const globalData = await getEntry('global', 'site');
+if (!globalData) throw new Error('Global site data not found');
+const { site } = globalData.data;
+const treatments = await getCollection('treatments');
+---
+
+<Layout
+  title={`Treatments we help with in India | ${site.name}`}
+  description="Treatments HealthShores arranges at hospitals in India, from joint replacement and heart surgery to cancer care, transplants and fertility treatment, with the reports to send for each."
+>
+  <main id="main" class="pt-20">
+    <section class="bg-muted py-16 md:py-20">
+      <div class="container mx-auto px-4">
+        <h1 class="mb-4 max-w-3xl text-4xl leading-[1.1] font-bold tracking-tight text-balance text-foreground md:text-5xl">
+          Treatments we help with
+        </h1>
+        <p class="max-w-2xl text-lg text-pretty text-muted-foreground">
+          We find the right specialist and hospital in India for the patient's condition, then arrange the visa, travel, stay and
+          follow-up. Choose a treatment to see what we can arrange and which reports to send for a free opinion.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-20">
+      <div class="container mx-auto px-4">
+        <TreatmentList items={treatments} detailed headingLevel="h2" />
+        <p class="mt-10 border-t border-border pt-8 text-lg text-foreground">
+          Don't see your condition? Send us the patient's reports anyway and we'll tell you what's possible.
+          <a href="/#contact" class="font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">Send an enquiry</a>
+        </p>
+      </div>
+    </section>
+
+    <div class="border-t border-border">
+      <div class="container mx-auto px-4">
+        <Hospitals compact />
+      </div>
+    </div>
+  </main>
+</Layout>

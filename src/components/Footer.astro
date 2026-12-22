@@ -203,7 +203,13 @@ type NavItem = {
                     d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
                   />
                 </svg>
-                <span>{site.address}</span>
+                {site.mapUrl ? (
+                  <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" class="hover:text-secondary transition-colors">
+                    {site.address}
+                  </a>
+                ) : (
+                  <span>{site.address}</span>
+                )}
               </li>
             )
           }

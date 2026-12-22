@@ -1,0 +1,35 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import TreatmentList from './TreatmentList.astro';
+
+const sectionsData = await getEntry('sections', 'homepage');
+if (!sectionsData?.data.treatments) {
+  throw new Error('Treatments section data not found');
+}
+const { treatments: copy } = sectionsData.data;
+const treatments = await getCollection('treatments');
+---
+
+<section id="treatments" class="bg-background py-20 md:py-28">
+  <div class="container mx-auto px-4">
+    <div class="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <h2 class="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">{copy.title}</h2>
+        <p class="text-lg text-pretty text-muted-foreground">{copy.lead}</p>
+      </div>
+      <a
+        href="/treatments/"
+        class="shrink-0 font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+      >
+        All treatments in detail
+      </a>
+    </div>
+
+    <TreatmentList items={treatments} />
+
+    <p class="mt-10 border-t border-border pt-8 text-lg text-foreground">
+      {copy.more}
+      <a href="#contact" class="font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">Send an enquiry</a>
+    </p>
+  </div>
+</section>

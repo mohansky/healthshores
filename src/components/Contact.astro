@@ -29,7 +29,7 @@ const fieldError = 'hidden text-sm font-medium text-error';
           Tell us what you need
         </h2>
         <p class="mb-10 max-w-[55ch] text-lg text-muted-foreground">
-          Send us the patient's details and we'll reply within 24 hours with next steps. It's free, and there's no obligation.
+          Send us the patient's details and we'll reply within 24 hours. A specialist can review the reports and give a free opinion, with cost estimates from hospitals. There's no obligation.
         </p>
 
         <ul class="space-y-6">
@@ -88,10 +88,28 @@ const fieldError = 'hidden text-sm font-medium text-error';
               <div>
                 <div class="mb-1 font-semibold text-foreground">Office</div>
                 <p class="text-muted-foreground">{site.address}</p>
+                {site.mapUrl && (
+                  <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" class="mt-1 inline-block text-primary underline hover:text-primary/80">
+                    View on Google Maps
+                  </a>
+                )}
               </div>
             </li>
           )}
         </ul>
+
+        <!-- What to include, so the first reply can be useful -->
+        <div class="mt-10 rounded-xl border border-border bg-background p-6">
+          <h3 class="mb-3 text-lg font-semibold text-foreground">What to include</h3>
+          <ul class="list-disc space-y-2 pl-6 text-muted-foreground marker:text-primary">
+            <li>The patient's name, age and country</li>
+            <li>The condition in brief, and the diagnosis if you have one</li>
+            <li>Which medical reports and scans you have. You can send them once we reply.</li>
+          </ul>
+          <p class="mt-4 text-sm text-muted-foreground">
+            Not sure which reports matter? Each <a href="/treatments/" class="text-primary underline hover:text-primary/80">treatment page</a> lists them.
+          </p>
+        </div>
       </div>
 
       <!-- Enquiry form -->

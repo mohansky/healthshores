@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../.astro/collections/sections.schema.json
-# Copy rule (PRODUCT.md): only claims HealthShores can stand behind. No accreditations,
-# patient numbers, hospital names, ratings or testimonials until real ones exist.
+# Copy rule: only claims HealthShores can stand behind. No accreditations, patient numbers,
+# ratings or testimonials until real ones exist. Hospital names are the partners the owner
+# confirmed (22 December 2026); add logos only with the hospital's permission.
 hero:
   tagline: "Care without borders."
   title: "Treatment in India, arranged for you and your family"
@@ -30,6 +31,22 @@ about:
     description: We share treatment options and cost estimates from hospitals across India, based on your condition and budget. You decide.
   - title: Support for your family
     description: Regular updates for family at home, and help with travel and accommodation for anyone travelling with you.
+
+treatments:
+  title: "Treatments we help with"
+  lead: "We arrange care across most medical specialities at hospitals throughout India. Choose a treatment to see what we can arrange and which reports to send."
+  more: "Don't see your condition? Send us the patient's reports anyway and we'll tell you what's possible."
+
+hospitals:
+  title: "Hospitals we work with"
+  lead: "We work with some of India's best-known hospital groups, and with other hospitals across the country, so you can compare options before you decide."
+  note: "Each hospital is independent and sets its own treatment plans and prices. Hospital names and logos belong to their owners."
+  items:
+    - name: "Apollo Hospitals"
+    - name: "CARE Hospitals"
+    - name: "Fortis Healthcare"
+    - name: "Manipal Hospitals"
+    - name: "Sparsh Hospital"
 
 services:
   title: "What we take care of"
@@ -71,10 +88,11 @@ process:
        - Speak with a HealthShores coordinator
     - title: "Initial consultation"
       icon: "IconInitialConsultation"
-      description: "Receive treatment options from specialists and cost estimates from hospitals, so you can compare before you decide."
+      description: "A specialist reviews the reports and gives a free opinion. You receive treatment options and cost estimates from hospitals, so you can compare before you decide."
       tags:
        - Send your reports and photos
-       - Get treatment options and cost estimates
+       - Free specialist opinion
+       - Treatment options and cost estimates
     - title: "Book your treatment"
       icon: "IconBookSurgery"
       description: "Once you're happy with your treatment plan, confirm your booking with a deposit paid directly to the hospital, and we'll secure your date with your chosen specialist."
@@ -116,8 +134,12 @@ faq:
       answer: "Yes. India offers medical attendant visas for family members travelling with a patient, and we help arrange their travel and accommodation as well."
     - question: "Will someone speak my language?"
       answer: "We can arrange professional translators to support you during your stay in India."
+    - question: "Can I get a medical opinion before deciding?"
+      answer: "Yes, and it's free. Send us the patient's reports and a specialist will review them. We send you their opinion with treatment options and cost estimates from hospitals, so you can decide with no obligation."
     - question: "How do I send my medical reports?"
-      answer: "Mention in your enquiry which reports you have. When we reply, we'll tell you how to send them so specialists can review your case."
+      answer: "Mention in your enquiry which reports you have. When we reply, you can send them by email or WhatsApp as PDFs or clear photos. Each treatment page lists the reports that help most."
+    - question: "Which hospitals do you work with?"
+      answer: "We work with hospital groups including Apollo Hospitals, CARE Hospitals, Fortis Healthcare, Manipal Hospitals and Sparsh Hospital, and with other hospitals across India. We suggest options based on the patient's condition and budget, and you choose."
     - question: "Is HealthShores a hospital?"
       answer: "No. We are a facilitator. Diagnosis, treatment and medical decisions are made by the independent hospitals and doctors who treat you. See our Medical Disclaimer for more."
     - question: "How quickly will I hear back?"

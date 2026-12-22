@@ -1,0 +1,47 @@
+---
+// Partner hospitals. Shows each hospital's logo once supplied (with permission), otherwise its name.
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+
+const sectionsData = await getEntry('sections', 'homepage');
+if (!sectionsData?.data.hospitals) {
+  throw new Error('Hospitals section data not found');
+}
+const { hospitals } = sectionsData.data;
+---
+
+<section id={compact ? undefined : 'hospitals'} class:list={[compact ? 'py-12' : 'bg-muted py-20 md:py-28']}>
+  <div class:list={[!compact && 'container mx-auto px-4']}>
+    {
+      compact ? (
+        <h2 class="mb-6 text-2xl font-bold tracking-tight text-foreground">{hospitals.title}</h2>
+      ) : (
+        <div class="mb-12 max-w-2xl">
+          <h2 class="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">{hospitals.title}</h2>
+          <p class="text-lg text-pretty text-muted-foreground">{hospitals.lead}</p>
+        </div>
+      )
+    }
+
+    <ul class:list={['grid grid-cols-2 gap-3 sm:grid-cols-3', compact ? 'lg:grid-cols-5' : 'gap-4 lg:grid-cols-5']}>
+      {
+        hospitals.items.map((h) => (
+          <li class:list={['flex items-center justify-center rounded-xl border border-border bg-card px-4 text-center', compact ? 'h-20' : 'h-28']}>
+            {h.logo ? (
+              <Image src={h.logo} alt={h.name} class="max-h-12 w-auto object-contain" height={96} />
+            ) : (
+              <span class:list={['font-sans font-semibold tracking-tight text-foreground', compact ? 'text-base' : 'text-lg']}>{h.name}</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-6 max-w-[65ch] text-sm text-muted-foreground">{hospitals.note}</p>
+  </div>
+</section>

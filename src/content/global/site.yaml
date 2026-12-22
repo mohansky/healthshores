@@ -8,10 +8,14 @@ site:
   # WhatsApp number in international format, digits only (used for wa.me links)
   whatsapp: "919845350837"
   address: "60 Feet Road, Koramangala, 6th Block, Bengaluru - 560095"
+  # Map link for the address; swap for the Google Business Profile link once it exists
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=60+Feet+Road%2C+Koramangala+6th+Block%2C+Bengaluru+560095"
 
 navigation:
   - label: About
     href: "/#about"
+  - label: Treatments
+    href: "/treatments/"
   - label: Services
     href: "/#services"
   - label: How it works
