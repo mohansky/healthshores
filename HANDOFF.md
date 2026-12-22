@@ -16,10 +16,12 @@ Last updated: 22 December 2026. Live at https://www.healthshores.com (apex redir
 ## How it's built
 
 - Astro 5 static site with `@astrojs/cloudflare`, deployed as a Worker with an assets binding. Only `/api/contact` runs on demand.
-- Content lives in `src/content/global/site.yaml` (site info, nav, contact) and `src/content/sections/homepage.yaml` (all homepage copy, plus the hidden testimonials). The schema is in `src/content/config.ts`.
+- Content lives in `src/content/global/site.yaml` (site info, nav, contact, `mapUrl` for the office address) and `src/content/sections/homepage.yaml` (all homepage copy, including the treatments and hospitals sections, plus the hidden testimonials). Treatments are in `src/content/treatments.yaml` (one entry per speciality: name, one-liner, intro, procedures, reports to send, optional legal note; list order is site order). The schema is in `src/content/config.ts`.
 - Hero background: no photo. `src/components/Hero.astro` has a moving gradient (four blurred blobs in the logo colours, CSS transform animation, still under reduced motion, with a dark scrim behind the text), and `src/lib/heroGlobe.ts` draws an orthographic globe (centred on the Indian Ocean) with dotted routes from 21 cities (Africa, the Gulf and the Middle East, plus Dhaka, Kathmandu, Yangon and Bangkok to the east) to Bengaluru. The dashes flow towards India in CSS. The globe is first drawn at build time from `world-atlas` data with `d3-geo` and `topojson-client` (devDependencies), so the page shows plain SVG straight away. On screens 1024px and wider, a 1.2 KB script waits until the page is idle, then loads the globe module (about 31 KB gzipped) and sways the globe 7° either side over 36 seconds, at 30fps, pausing when the hero is off screen. Reduced motion and smaller screens get no script work and still lines. Sway amount and speed are `AMPLITUDE` and `PERIOD` in the `<script>` of `Hero.astro`. To change the cities, destination or globe angle, edit the lists at the top of `heroGlobe.ts`. The routes show only from 1024px up; smaller screens get the gradient plus a faint partial globe. Gradient speed and colour strength are set in the `<style>` block of `Hero.astro`.
 - Styling uses Tailwind 4 and Starwind; the tokens are in `src/styles/starwind.css`, including `--brand-teal`, `--brand-lime` and `--brand-green` (the logo colours, used by the header and footer logo and the hero gradient). Fonts are self-hosted variable Manrope (headings) and Work Sans (body).
 - Dark mode follows the visitor's system setting; there is no toggle, by choice. The dark colours are in the `@media (prefers-color-scheme: dark)` block of `starwind.css`, and `dark:` utilities use the same media query. The footer gets its own override there (deep teal in dark mode). The hero, CTA bands and 404 page are dark in both modes. To preview, switch your OS to dark or use DevTools > Rendering > prefers-color-scheme.
+- Treatments: `Treatments.astro` (homepage list), `src/pages/treatments/index.astro` (overview) and `src/pages/treatments/[id].astro` (one page per entry, generated at build), sharing `TreatmentList.astro`. Adding an entry to `treatments.yaml` adds its page, its sitemap entry and its homepage link.
+- Partner hospitals: `Hospitals.astro`, data under `hospitals` in `homepage.yaml`. Each item takes an optional `logo` (a file in `src/assets/hospitals/`); without one, the hospital's name shows in its tile. Shown on the homepage and, compact, on the treatment pages.
 - The hero has the logo symbol as a 7% watermark, centred on the top-left corner of the text block (which starts at the tagline).
 - Contact form flow: `src/components/Contact.astro` posts to `src/pages/api/contact.ts`, which runs:
   1. zod validation;
@@ -54,7 +56,13 @@ Last updated: 22 December 2026. Live at https://www.healthshores.com (apex redir
   - the logo symbol sits as a faint watermark behind the hero text;
   - dark mode follows the system setting.
 - 22 December 2026: the hero has the tagline "Care without borders." in lime above the headline. It is `hero.tagline` in `homepage.yaml` (optional; delete the line to remove it). It is deployed.
-- All commits are pushed to `origin/main`, and the live site matches `main` (Worker version `c5b264dc`).
+- 22 December 2026, from a reference site the client shared (treatmentassistance.in), all deployed:
+  - treatments section on the homepage, `/treatments/` overview and 17 treatment pages, in the nav and sitemap;
+  - "Hospitals we work with": Apollo Hospitals, CARE Hospitals, Fortis Healthcare, Manipal Hospitals, Sparsh Hospital (owner-confirmed partners);
+  - free specialist opinion stated in the contact copy, process step 2 and a new FAQ (owner-confirmed);
+  - "What to include" checklist beside the enquiry form, and FAQs on sending reports and on hospitals;
+  - office address links to Google Maps in the contact section and footer.
+- All commits are pushed to `origin/main`, and the live site matches `main` (Worker version `b70975e8`).
 - Homepage redesign after the `/impeccable critique` (scored 22/40; all 41 findings addressed, except the two items under "Needs input"):
   - copy rewritten for patients from Africa and the Middle East;
   - lime primary CTA plus a WhatsApp CTA;
@@ -91,6 +99,10 @@ Last updated: 22 December 2026. Live at https://www.healthshores.com (apex redir
 2. **Reply hours and timezone**, e.g. "Mon–Sat, 9am–7pm IST", to back up "reply within 24 hours" (F36).
 3. **Rotate the Resend API key** if not already done. The old key was public in git history from October 2025.
 4. **Rotate the Turnstile secret** if this chat log is ever shared, since the secret was pasted in it.
+5. **Hospital logos**, from each hospital with permission to use them (SVG or transparent PNG). Put them in `src/assets/hospitals/` and set `logo` on the item in `homepage.yaml`. Also confirm the exact hospital names.
+6. **Medical review of `treatments.yaml`** by a doctor or the client. It went live unreviewed at the owner's request. Check especially the transplant and fertility legal notes.
+7. **Google Business Profile link**, to replace the Maps search link in `site.yaml` (`mapUrl`).
+8. **Optional trust lines**, only if true: whether the team has personally visited the partner hospitals, and any press coverage (names or links).
 
 ## Next steps
 
