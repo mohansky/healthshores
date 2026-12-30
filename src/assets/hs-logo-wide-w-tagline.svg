@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-vc-generated-classes="cls:4" viewBox="0 0 2000 1000">
+  <defs>
+    <style>
+      .cls-1{font-family:&apos;URW Gothic&apos;, sans-serif;font-size:117.014px;fill:#b4d339;text-anchor:middle}
+      .cls-2{font-family:ArialMT, sans-serif;font-size:247.793px;fill:#508b3b}
+      .cls-3{fill:#429492;fill-rule:evenodd}
+      .cls-4{fill:#b4d339;fill-rule:evenodd}
+    </style>
+  </defs>
+  <title>Artboard 1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g>
+      <text transform="matrix(0.726 0 0 0.726 1404.81 610.58)" x="0" y="0" xml:space="preserve" class="cls-1"><tspan x="0" y="0">Care without borders</tspan></text>
+      <text transform="matrix(0.726 0 0 0.726 874.62 508.86)" x="0" y="0" xml:space="preserve" class="cls-2"><tspan x="0" y="0">Healthshores</tspan></text>
+    </g>
+    <g>
+      <path d="M274.487 657.555 L108.78 657.747 C88.481 657.747 72.002 641.267 72.002 620.969 L72.002 387.029 C72.002 366.731 88.481 350.251 108.78 350.251 L287.543 350.251 L287.543 171.778 C287.543 151.48 304.024 135 324.322 135 L558.261 135 C578.56 135 595.04 151.48 595.04 171.778 L595.04 340.947 C593.767 342.03 594.165 341.68 592.661 344.019 C581.155 361.92 570.612 368.582 558.143 374.609 C504.205 400.679 433.458 391.789 378.853 419.763 C330.393 444.591 281.82 513.559 294.072 547.592 C346.338 458.836 437.875 421.893 501.819 437.9 C409.775 440.597 283.569 544.359 275.988 654.694 Z" class="cls-3"/>
+      <path d="M600.737 350.253 L773.222 350.253 C793.52 350.253 810 366.732 810 387.031 L810 620.971 C810 641.269 793.52 657.749 773.222 657.749 L595.04 657.749 L595.04 836.222 C595.04 856.52 578.56 873 558.261 873 L324.322 873 C304.024 873 287.543 856.52 287.543 836.222 L287.927 676.892 L292.827 673.639 C400.516 599.961 583.354 613.14 602.582 413.697 C603.992 391.787 604.724 374.445 600.829 351.956 C600.768 351.139 600.726 350.858 600.737 350.253 Z" class="cls-4"/>
+    </g>
+  </g>
+</svg>

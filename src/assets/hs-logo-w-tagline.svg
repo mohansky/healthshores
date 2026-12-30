@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-vc-generated-classes="cls:4" xmlns:serif="http://www.serif.com/" viewBox="0 0 2084 2084">
+  <defs>
+    <style>
+      .cls-1{fill:#429492;fill-rule:evenodd}
+      .cls-2{fill:#b3d236;fill-rule:evenodd}
+      .cls-3{font-family:&apos;URW Gothic&apos;, sans-serif;font-size:170px;fill:#b3d236;text-anchor:middle}
+      .cls-4{font-family:ArialMT, sans-serif;font-size:350px;fill:#3f7b17}
+    </style>
+  </defs>
+  <title>hs-logo.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g id="Healthshores" serif:id="Healthshores">
+      <path d="M766.991 956.409 L493.629 956.726 C460.143 956.726 432.958 929.539 432.958 896.054 L432.958 510.132 C432.958 476.646 460.143 449.46 493.629 449.46 L788.53 449.46 L788.53 155.039 C788.53 121.553 815.717 94.367 849.202 94.367 L1235.125 94.367 C1268.611 94.367 1295.797 121.553 1295.797 155.039 L1295.797 434.112 C1293.697 435.898 1294.354 435.32 1291.873 439.179 C1272.891 468.709 1255.5 479.699 1234.929 489.643 C1145.949 532.649 1029.24 517.983 939.161 564.132 C859.217 605.09 779.088 718.863 799.3 775.007 C885.521 628.589 1036.527 567.646 1142.014 594.052 C990.172 598.501 781.974 769.674 769.468 951.69 Z" class="cls-1"/>
+      <path d="M1305.196 449.463 L1589.738 449.463 C1623.223 449.463 1650.41 476.648 1650.41 510.134 L1650.41 896.057 C1650.41 929.542 1623.223 956.729 1589.738 956.729 L1295.797 956.729 L1295.797 1251.15 C1295.797 1284.635 1268.611 1311.822 1235.125 1311.822 L849.202 1311.822 C815.717 1311.822 788.53 1284.635 788.53 1251.15 L789.163 988.309 L797.246 982.943 C974.898 861.398 1276.519 883.14 1308.24 554.124 C1310.566 517.98 1311.773 489.372 1305.347 452.272 C1305.247 450.925 1305.178 450.461 1305.196 449.463 Z" class="cls-2"/>
+      <text transform="matrix(1 0 0 1 174.476 1664.169)" x="867.524" y="147.001" xml:space="preserve" class="cls-3"><tspan x="867.524" y="147.001">Care without borders</tspan></text>
+      <text transform="matrix(0.858 0 0 0.858 157.463 1632.379)" x="0" y="0" xml:space="preserve" class="cls-4"><tspan x="0" y="0">Healthshores</tspan></text>
+    </g>
+  </g>
+</svg>

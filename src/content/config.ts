@@ -6,6 +6,7 @@ const globalData = defineCollection({
   schema: z.object({
     site: z.object({
       name: z.string(),
+      tagline: z.string().optional(),
       title: z.string(),
       description: z.string(),
       email: z.string().email(),

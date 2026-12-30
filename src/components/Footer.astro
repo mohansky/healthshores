@@ -1,6 +1,6 @@
 ---
 import { getEntry } from "astro:content";
-import IconHSLogoOnly from "./icons/IconHSLogoOnly.astro";
+import IconHSLogoTagline from "./icons/IconHSLogoTagline.astro";
 
 const globalData = await getEntry("global", "site");
 if (!globalData) {
@@ -21,10 +21,10 @@ type NavItem = {
     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
       <!-- Brand Column -->
       <div>
-        <div class="flex items-center space-x-2 mb-4">
-          <IconHSLogoOnly primaryColor="var(--brand-teal)" secondaryColor="var(--brand-lime)" />
-          <span class="text-xl font-bold text-background">{site.name}</span>
-        </div>
+        <a href="/" class="mb-6 inline-block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">
+          <!-- Light wordmark: the logo's dark green is too dark to read on the footer -->
+          <IconHSLogoTagline class="h-auto w-44" wordmarkColor="var(--background)" />
+        </a>
         <p class="text-background/70 mb-4">
           Medical treatment in India, coordinated for patients and families
           from abroad. Free for patients.

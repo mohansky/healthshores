@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../../../.astro/collections/global.schema.json
 site:
   name: HealthShores
+  # Shown under the name in the header
+  tagline: Care without borders
   title: HealthShores | Medical treatment in India, coordinated for you
   description: Medical treatment in India, coordinated for patients and families from Africa and the Middle East. We help you choose a hospital and handle visa, travel and follow-up. Free for patients.
   email: info@healthshores.com
