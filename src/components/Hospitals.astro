@@ -15,8 +15,10 @@ if (!sectionsData?.data.hospitals) {
 const { hospitals } = sectionsData.data;
 ---
 
-<section id={compact ? undefined : 'hospitals'} class:list={[compact ? 'py-12' : 'bg-muted py-20 md:py-28']}>
-  <div class:list={[!compact && 'container mx-auto px-4']}>
+{hospitals.show && (
+
+<section id={compact ? undefined : 'hospitals'} class:list={[compact ? 'border-t border-border py-12' : 'bg-muted py-20 md:py-28']}>
+  <div class="container mx-auto px-4">
     {
       compact ? (
         <h2 class="mb-6 text-2xl font-bold tracking-tight text-foreground">{hospitals.title}</h2>
@@ -45,3 +47,4 @@ const { hospitals } = sectionsData.data;
     <p class="mt-6 max-w-[65ch] text-sm text-muted-foreground">{hospitals.note}</p>
   </div>
 </section>
+)}

@@ -38,6 +38,9 @@ treatments:
   more: "Don't see your condition? Send us the patient's reports anyway and we'll tell you what's possible."
 
 hospitals:
+  # Hidden for now at the owner's request (30 December 2026). Set to true to show it again,
+  # and uncomment the "Which hospitals do you work with?" FAQ below.
+  show: false
   title: "Hospitals we work with"
   lead: "We work with some of India's best-known hospital groups, and with other hospitals across the country, so you can compare options before you decide."
   note: "Each hospital is independent and sets its own treatment plans and prices. Hospital names and logos belong to their owners."
@@ -138,8 +141,9 @@ faq:
       answer: "Yes, and it's free. Send us the patient's reports and a specialist will review them. We send you their opinion with treatment options and cost estimates from hospitals, so you can decide with no obligation."
     - question: "How do I send my medical reports?"
       answer: "Mention in your enquiry which reports you have. When we reply, you can send them by email or WhatsApp as PDFs or clear photos. Each treatment page lists the reports that help most."
-    - question: "Which hospitals do you work with?"
-      answer: "We work with hospital groups including Apollo Hospitals, CARE Hospitals, Fortis Healthcare, Manipal Hospitals and Sparsh Hospital, and with other hospitals across India. We suggest options based on the patient's condition and budget, and you choose."
+    # Hidden with the hospitals section; uncomment when hospitals.show is true
+    # - question: "Which hospitals do you work with?"
+    #   answer: "We work with hospital groups including Apollo Hospitals, CARE Hospitals, Fortis Healthcare, Manipal Hospitals and Sparsh Hospital, and with other hospitals across India. We suggest options based on the patient's condition and budget, and you choose."
     - question: "Is HealthShores a hospital?"
       answer: "No. We are a facilitator. Diagnosis, treatment and medical decisions are made by the independent hospitals and doctors who treat you. See our Medical Disclaimer for more."
     - question: "How quickly will I hear back?"

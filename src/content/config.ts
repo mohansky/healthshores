@@ -76,6 +76,8 @@ const sections = defineCollection({
         .optional(),
       hospitals: z
         .object({
+          // false hides the section everywhere (homepage and treatment pages)
+          show: z.boolean().default(true),
           title: z.string(),
           lead: z.string(),
           note: z.string(),
