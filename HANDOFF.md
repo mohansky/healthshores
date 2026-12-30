@@ -1,6 +1,6 @@
 # Handoff — HealthShores site
 
-Last updated: 22 December 2026. Live at https://www.healthshores.com (apex redirects via a second custom domain; also https://healthshores.mohansky.workers.dev).
+Last updated: 30 December 2026. Live at https://www.healthshores.com (apex redirects via a second custom domain; also https://healthshores.mohansky.workers.dev).
 
 ## Picking this up on another machine
 
@@ -23,6 +23,8 @@ Last updated: 22 December 2026. Live at https://www.healthshores.com (apex redir
 - Treatments: `Treatments.astro` (homepage list), `src/pages/treatments/index.astro` (overview) and `src/pages/treatments/[id].astro` (one page per entry, generated at build), sharing `TreatmentList.astro`. Adding an entry to `treatments.yaml` adds its page, its sitemap entry and its homepage link. Treatment pages link to `/?treatment=<id>#contact`; the enquiry form starts the message with that treatment's name and then removes the parameter from the address bar. The treatments pages pass `breadcrumbs` to `Layout`, which `Head.astro` emits as BreadcrumbList structured data.
 - Navigation: page links (Treatments, Blog) get `aria-current="page"` on their pages at build time; homepage `#anchor` links get it from the scroll-spy.
 - Partner hospitals: `Hospitals.astro`, data under `hospitals` in `homepage.yaml`. Each item takes an optional `logo` (a file in `src/assets/hospitals/`); without one, the hospital's name shows in its tile. Shown on the homepage and, compact, on the treatment pages.
+- Logos: the client's source files are `src/assets/hs-logo-w-tagline.svg` (stacked) and `src/assets/hs-logo-wide-w-tagline.svg` (wide, not used yet). Their text is live text in Arial and URW Gothic, which most devices lack, so the site uses `src/components/icons/IconHSLogoTagline.astro`: the stacked logo with its text converted to outlines (from Liberation Sans, metric-identical to Arial, and URW Gothic) and the viewBox cropped to the artwork. Its colours are props; the footer passes a light wordmark because the logo's green is unreadable on the dark footer. The wide logo can't be used in the 80px header: its tagline would be 5–7px tall.
+- Header: the mark, the site name, and `site.tagline` from `site.yaml` underneath (brand green in light mode, lime in dark mode).
 - The hero has the logo symbol as a 7% watermark, centred on the top-left corner of the text block (which starts at the tagline).
 - Contact form flow: `src/components/Contact.astro` posts to `src/pages/api/contact.ts`, which runs:
   1. zod validation;
@@ -64,7 +66,8 @@ Last updated: 22 December 2026. Live at https://www.healthshores.com (apex redir
   - "What to include" checklist beside the enquiry form, and FAQs on sending reports and on hospitals;
   - office address links to Google Maps in the contact section and footer.
 - `/impeccable audit` of the treatment pages scored 18/20 (`.impeccable/audit/2026-12-22T03-33-55Z__src-pages-treatments.md`, untracked like the other audit reports). All six findings are fixed and deployed: treatment carried into the enquiry form, short search descriptions, 65-character legal notes, current page marked in the nav, separators hidden from screen readers, breadcrumb structured data.
-- All commits are pushed to `origin/main`, and the live site matches `main` (Worker version `ed0bb111`).
+- 30 December 2026: the footer shows the stacked logo with tagline; the header shows "Care without borders" under the name. Deployed.
+- All commits are pushed to `origin/main`, and the live site matches `main` (Worker version `cde21993`).
 - Homepage redesign after the `/impeccable critique` (scored 22/40; all 41 findings addressed, except the two items under "Needs input"):
   - copy rewritten for patients from Africa and the Middle East;
   - lime primary CTA plus a WhatsApp CTA;
@@ -105,6 +108,8 @@ Last updated: 22 December 2026. Live at https://www.healthshores.com (apex redir
 6. **Medical review of `treatments.yaml`** by a doctor or the client. It went live unreviewed at the owner's request. Check especially the transplant and fertility legal notes.
 7. **Google Business Profile link**, to replace the Maps search link in `site.yaml` (`mapUrl`).
 8. **Optional trust lines**, only if true: whether the team has personally visited the partner hospitals, and any press coverage (names or links).
+9. **Spelling of the name**: the logo files say "Healthshores"; the site says "HealthShores" (`site.name`). Pick one.
+10. **Tagline twice on the homepage**: "Care without borders" is in the header and also above the hero headline (`hero.tagline` in `homepage.yaml`). Suggested: remove the hero one.
 
 ## Next steps
 
